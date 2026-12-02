@@ -1,0 +1,97 @@
+// Turns the portrait photo into a halftone SVG with one <path> per tone level, so each level
+// can be styled or animated on its own. Run: node scripts/portrait-svg.mjs
+import sharp from 'sharp';
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const SRC = fileURLToPath(new URL('../src/assets/portrait-source.webp', import.meta.url));
+const OUT = fileURLToPath(new URL('../src/assets/portrait.svg', import.meta.url));
+
+// Three CSS pixels per cell, as dotties draws spacing 3. The SVG is drawn at exactly this size and never scaled: a cell that
+// lands on fractional pixels beats against the screen grid as moiré.
+const COLS = 133;
+const ROWS = 200;
+const CELL_PX = 3;
+// Light squares on a dark ground: a square's side grows with the brightness under it.
+// Spacing 3 and dot size 2, scaled by 8 so every coordinate is an integer.
+const SPACING = 24;
+const DOT_SIZE = 16;
+const CONTRAST = 1.2;
+const LEVELS = 16;
+// Squares smaller than this read as noise, not tone.
+const MIN_SIZE = 1.6;
+
+// The source's bottom-right corner carries a generator watermark; this 2:3 crop leaves it out.
+const CROP = { left: 57, top: 0, width: 1227, height: 1840 };
+
+const { data } = await sharp(SRC)
+  .extract(CROP)
+  .resize(COLS, ROWS, { fit: 'cover', kernel: 'lanczos3' })
+  .greyscale()
+  .raw()
+  .toBuffer({ resolveWithObject: true });
+
+function boxBlur(src, radius) {
+  const pass = (input, horizontal) => {
+    const out = new Float32Array(input.length);
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        let sum = 0;
+        let n = 0;
+        for (let k = -radius; k <= radius; k++) {
+          const sx = horizontal ? x + k : x;
+          const sy = horizontal ? y : y + k;
+          if (sx < 0 || sy < 0 || sx >= COLS || sy >= ROWS) continue;
+          sum += input[sy * COLS + sx];
+          n++;
+        }
+        out[y * COLS + x] = sum / n;
+      }
+    }
+    return out;
+  };
+  return pass(pass(src, true), false);
+}
+
+// The forehead shine is much brighter than the skin around it. Capping each cell near its
+// neighbourhood's mean flattens that spot, while evenly bright areas like the shirt sit at
+// their own mean and keep their tone. The radius has to be wider than the shine.
+const SHINE_RADIUS = Number(process.env.SHINE_RADIUS ?? 14);
+const SHINE_HEADROOM = Number(process.env.SHINE_HEADROOM ?? 9);
+const lum = Float32Array.from(data, (v) => v / 255);
+const local = boxBlur(lum, SHINE_RADIUS);
+for (let i = 0; i < lum.length; i++) lum[i] = Math.min(lum[i], local[i] + SHINE_HEADROOM);
+
+// Each level's squares share one size, so a square is a relative move from the previous one
+// plus a fixed suffix. That keeps the inlined markup about a third of absolute coordinates.
+const levels = Array.from({ length: LEVELS + 1 }, () => ({ d: '', x: 0, y: 0 }));
+for (let y = 0; y < ROWS; y++) {
+  for (let x = 0; x < COLS; x++) {
+    const raw = lum[y * COLS + x];
+    const light = Math.min(1, Math.max(0, (raw - 0.5) * CONTRAST + 0.5));
+    const level = Math.round(light * LEVELS);
+    const size = (level / LEVELS) * DOT_SIZE;
+    if (size < MIN_SIZE) continue;
+    const path = levels[level];
+    // Centred on a pixel corner, not a pixel centre: a full square then fills exactly a 2×2
+    // pixel block, and smaller ones shade that same block instead of smearing across three.
+    const corner = DOT_SIZE / 2;
+    const left = x * SPACING + corner - size / 2;
+    const top = y * SPACING + corner - size / 2;
+    path.d += `m${left - path.x} ${top - path.y}h${size}v${size}h-${size}z`;
+    path.x = left;
+    path.y = top;
+  }
+}
+const paths = levels.map((l) => l.d);
+
+const width = COLS * SPACING;
+const height = ROWS * SPACING;
+const body = paths
+  .map((d, level) => (d ? `<path class="tone" style="--level:${level}" d="${d}"/>` : ''))
+  .join('');
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${COLS * CELL_PX}" height="${ROWS * CELL_PX}"><rect class="ground" width="${width}" height="${height}"/>${body}</svg>\n`;
+
+await writeFile(OUT, svg);
+const gzip = (await import('node:zlib')).gzipSync(svg).length;
+console.log(`${COLS}x${ROWS}: ${(svg.length / 1024).toFixed(0)} KB, ${(gzip / 1024).toFixed(0)} KB gzipped`);
