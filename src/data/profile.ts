@@ -92,8 +92,10 @@ export const more: Tile[] = [
     title: 'raise-drills',
     context: '2026',
     line: 'Typing, layer and shortcut drills on your own Dygma Raise layout, read from a Bazecor export.',
-    href: 'https://github.com/jaumarro/raise-drills',
-    cta: 'GitHub',
+    href: 'https://raise-drills.vercel.app',
+    cta: 'Try it',
+    image: '/work/raise-drills-light.webp',
+    imageDark: '/work/raise-drills-dark.webp',
   },
 ];
 
