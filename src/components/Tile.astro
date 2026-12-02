@@ -20,7 +20,12 @@ const inlineImage = !sideImage && tile.image !== undefined;
     <span class="mono">{tile.context}</span>
     <h3>{tile.title}</h3>
     <p>{tile.line}</p>
-    {inlineImage && <img class="thumb" src={tile.image} alt="" loading="lazy" decoding="async" onerror="this.remove()" />}
+    {inlineImage && (
+      <picture>
+        {tile.imageDark && <source srcset={tile.imageDark} media="(prefers-color-scheme: dark)" />}
+        <img class="thumb" src={tile.image} alt="" loading="lazy" decoding="async" onerror="this.closest('picture').remove()" />
+      </picture>
+    )}
     {tile.cta && <span class="cta">{tile.cta} <span aria-hidden="true">{external ? '↗' : '→'}</span></span>}
   </div>
   {sideImage && (
