@@ -3,7 +3,7 @@ export const profile = {
   role: 'Senior AI Product Engineer',
   pitch: 'I’m a builder at heart. I like taking a rough idea, building the first version, and making it reliable enough for people to use every day.',
   proof: [
-    'At Graphy, I designed the agent harness behind chart generation. At FounderNest, I helped turn a URL-to-summary prototype into a company research tool that cites its sources.',
+    'At Graphy, I designed the agent harness behind chart generation and built point and edit, the SDK’s in-chart editor. At FounderNest, I helped turn a URL-to-summary prototype into a company research tool that cites its sources.',
   ],
   since: 'I’ve been writing software since 2009, mostly at startups. I work wherever the product needs me, from frontend and backend to infrastructure and AI.',
   location: 'Based in Mallorca, Spain.',
@@ -41,6 +41,13 @@ export const featured: Tile[] = [
     image: '/work/graphy-towers-light.webp',
     imageDark: '/work/graphy-towers-dark.webp',
     imageCaption: 'Rendered with the Graphy SDK',
+  },
+  {
+    title: 'Point and edit',
+    context: 'Graphy SDK · Graphy · 2026',
+    line: 'Press any part of a chart and a menu opens with only what it can change. Selections keep pointing at the right data after every recompute.',
+    href: '/work/point-and-edit',
+    cta: 'Read the case study',
   },
   {
     title: 'Domain intelligence',
