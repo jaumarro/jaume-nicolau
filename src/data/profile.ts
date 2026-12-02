@@ -80,9 +80,11 @@ export const more: Tile[] = [
     cta: 'GitHub',
   },
   {
-    title: 'dygma-drills',
-    context: 'Not public yet',
-    line: 'Typing, navigation and shortcut drills that read a Bazecor layout export.',
+    title: 'raise-drills',
+    context: '2026',
+    line: 'Typing, layer and shortcut drills on your own Dygma Raise layout, read from a Bazecor export.',
+    href: 'https://github.com/jaumarro/raise-drills',
+    cta: 'GitHub',
   },
 ];
 
