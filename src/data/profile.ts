@@ -1,0 +1,119 @@
+export const profile = {
+  name: 'Jaume Nicolau',
+  role: 'Senior AI Product Engineer',
+  pitch: 'I’m a builder at heart. I like taking a rough idea, building the first version, and making it reliable enough for people to use every day.',
+  proof: [
+    'At Graphy, I designed the agent harness behind chart generation. At FounderNest, I helped turn a URL-to-summary prototype into a company research tool that cites its sources.',
+  ],
+  since: 'I’ve been writing software since 2009, mostly at startups. I work wherever the product needs me, from frontend and backend to infrastructure and AI.',
+  location: 'Based in Mallorca, Spain.',
+  // Only true while actively looking: recruiters read it as an invitation.
+  openToWork: true,
+  status: 'Open to senior AI product engineering roles.',
+  links: [
+    { label: 'Email', href: 'mailto:jaume.uep@gmail.com' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jaume-nicolau-prohens-9785465a' },
+    { label: 'GitHub', href: 'https://github.com/jaumarro' },
+    { label: 'CV', href: '/Jaume-Nicolau-CV.pdf' },
+  ],
+};
+
+export interface Tile {
+  title: string;
+  context: string;
+  line: string;
+  href?: string;
+  cta?: string;
+  lead?: boolean;
+  image?: string;
+  imageDark?: string;
+  imageCaption?: string;
+}
+
+export const featured: Tile[] = [
+  {
+    title: 'Charts from a sentence, without trusting the LLM with the numbers',
+    context: 'Graphy Agents · Graphy · 2025 to now',
+    line: 'The multi-agent system behind chart generation. The model only decides what to chart; deterministic code computes every number. Developed eval-first.',
+    href: '/work/graphy-agents',
+    cta: 'Read the case study',
+    lead: true,
+    image: '/work/graphy-towers-light.webp',
+    imageDark: '/work/graphy-towers-dark.webp',
+    imageCaption: 'Rendered with the Graphy SDK',
+  },
+  {
+    title: 'Domain intelligence',
+    context: 'FounderNest · 2022 to 2025',
+    line: 'From a one-URL prototype to a research tool with cited answers, live progress, and jobs users could cancel.',
+    href: '/work/domain-intelligence',
+    cta: 'Read the case study',
+  },
+  {
+    title: 'Company search',
+    context: 'FounderNest · 2022 to 2025',
+    line: 'Autocomplete over 50M+ companies. The hard part was merging duplicates into one company per URL.',
+    href: '/work/company-search',
+    cta: 'Read the case study',
+  },
+];
+
+export const more: Tile[] = [
+  {
+    title: 'reviewer',
+    context: 'Side project · 2026 · not public yet',
+    line: 'Reviews my pull requests in rounds, keeps every finding with its proof, and checks each one again after the next push.',
+  },
+  {
+    title: 'claude-usage',
+    context: 'Side project · 2026',
+    line: 'A local dashboard for where a Claude subscription goes: tokens, API-equivalent cost, limits and sessions.',
+    href: 'https://github.com/jaumarro/claude-usage',
+    cta: 'GitHub',
+    image: 'https://raw.githubusercontent.com/jaumarro/claude-usage/main/docs/screenshots/hero.png',
+  },
+  {
+    title: 'agentic-roadmap',
+    context: 'Side project',
+    line: 'A roadmap in YAML that people and coding agents follow from the command line.',
+    href: 'https://github.com/jaumarro/agentic-roadmap',
+    cta: 'GitHub',
+  },
+  {
+    title: 'world-gen',
+    context: 'Side project · not public yet',
+    line: 'An isometric city builder where roads draw themselves from the paths villagers wear.',
+  },
+  {
+    title: 'dygma-drills',
+    context: 'Side project · not public yet',
+    line: 'Typing, navigation and shortcut drills that read a Bazecor layout export.',
+  },
+];
+
+export const writing = [
+  {
+    title: 'Write the decision before the code: how Graphy uses ADRs to guide AI coding assistants',
+    line: 'Moving the engineering effort from writing code to writing down decisions.',
+    href: 'https://graphy.dev/blog/write-the-decision-before-the-code-how-graphy-uses-adrs-to-guide-ai-coding-assistants',
+    date: 'Oct 2026',
+    cover: 'https://framerusercontent.com/images/nQQDq5HOR8pUu3y3b18jdte6M.png?width=1733&height=907',
+  },
+  {
+    title: 'Can Graphy run DOOM?',
+    line: '36,000 rows and a custom SVG renderer turn DOOM into a playable heatmap.',
+    href: 'https://graphy.dev/blog/can-graphy-run-doom',
+    date: 'Sep 2026',
+    cover: 'https://framerusercontent.com/images/oo5R2IZG4BmUHSTl1TXnB9XKl8g.png?width=1080&height=540',
+  },
+];
+
+export const experience = [
+  { company: 'Graphy', role: 'Senior AI Product Engineer', period: '2025 to now' },
+  { company: 'FounderNest', role: 'Senior Product Engineer', period: '2022 to 2025' },
+  { company: 'Habitissimo', role: 'Senior Fullstack Developer', period: '2020 to 2022' },
+  { company: 'Patterson Agency', role: 'Senior Backend Developer', period: '2019 to 2020' },
+  { company: 'todopatterson', role: 'Senior Backend Developer', period: '2017 to 2019' },
+  { company: 'Mandarina Creativos', role: 'Senior Backend Developer', period: '2016 to 2017' },
+  { company: 'Sendos Creaciones Digitales', role: 'Web Developer', period: '2010 to 2016' },
+];
