@@ -53,14 +53,23 @@ function boxBlur(src, radius) {
   return pass(pass(src, true), false);
 }
 
-// The forehead shine is much brighter than the skin around it. Capping each cell near its
-// neighbourhood's mean flattens that spot, while evenly bright areas like the shirt sit at
-// their own mean and keep their tone. The radius has to be wider than the shine.
-const SHINE_RADIUS = Number(process.env.SHINE_RADIUS ?? 14);
-const SHINE_HEADROOM = Number(process.env.SHINE_HEADROOM ?? 9);
+// The forehead shine reads as white as the shirt. Only cells inside a soft ellipse over the
+// forehead are dimmed, and only their light above skin tone, so the rest of the face keeps its
+// contrast. Global or local-mean caps were rejected: they flatten the whole face.
+const FOREHEAD = { col: 88, row: 44, radiusCols: 30, radiusRows: 34 };
+const SKIN = 0.45;
+const DIM = Number(process.env.DIM ?? 0.2);
 const lum = Float32Array.from(data, (v) => v / 255);
-const local = boxBlur(lum, SHINE_RADIUS);
-for (let i = 0; i < lum.length; i++) lum[i] = Math.min(lum[i], local[i] + SHINE_HEADROOM);
+for (let y = 0; y < ROWS; y++) {
+  for (let x = 0; x < COLS; x++) {
+    const dx = (x - FOREHEAD.col) / FOREHEAD.radiusCols;
+    const dy = (y - FOREHEAD.row) / FOREHEAD.radiusRows;
+    const inside = Math.max(0, 1 - Math.hypot(dx, dy));
+    const mask = inside * inside * (3 - 2 * inside);
+    const i = y * COLS + x;
+    lum[i] -= DIM * mask * Math.max(0, lum[i] - SKIN);
+  }
+}
 
 // Each level's squares share one size, so a square is a relative move from the previous one
 // plus a fixed suffix. That keeps the inlined markup about a third of absolute coordinates.
