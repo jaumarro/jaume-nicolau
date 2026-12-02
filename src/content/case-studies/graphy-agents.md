@@ -4,6 +4,12 @@ company: Graphy
 role: Senior AI Product Engineer
 period: 2025 to now
 stack: [TypeScript, multi-agent harness, MCP, OAuth 2.1, Langfuse]
+shot:
+  light: /work/graphy-towers-wide-light.webp
+  dark: /work/graphy-towers-wide-dark.webp
+  width: 1264
+  height: 840
+  caption: Rendered with the Graphy SDK
 diagram:
   nodes: [request, deterministic pre-processing, agentic core, deterministic engine, deterministic post-processing, chart]
   edges:

@@ -28,6 +28,13 @@
         GraphProvider, GraphRenderer, annotation, config, coord, createSpec, geom, pipe, scale, style, styles, token,
       } from '@graphysdk/react';
 
+      // ?w=632&h=420 renders a larger cell, for the case study page.
+      const params = new URLSearchParams(location.search);
+      for (const cell of document.querySelectorAll('.cell')) {
+        cell.style.width = `${params.get('w') ?? 360}px`;
+        cell.style.height = `${params.get('h') ?? 280}px`;
+      }
+
       const data = {
         columns: [{ key: 'tower' }, { key: 'height' }],
         rows: [
