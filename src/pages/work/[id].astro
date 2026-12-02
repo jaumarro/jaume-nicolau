@@ -1,0 +1,49 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { profile } from '../../data/profile';
+
+export const getStaticPaths = (async () => {
+  const studies = await getCollection('caseStudies');
+  return studies.map((study) => ({ params: { id: study.id }, props: { study } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  study: CollectionEntry<'caseStudies'>;
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+const { title, company, role, period, stack } = study.data;
+---
+
+<Base title={`${title} · ${profile.name}`} description={`${company}, ${role}. ${title}.`}>
+  <main class="wrap">
+    <nav class="back mono"><a href="/">← {profile.name}</a></nav>
+    <article>
+      <p class="mono">{company} · {role} · {period}</p>
+      <h1>{title}</h1>
+      <ul class="stack" aria-label="Stack">
+        {stack.map((s) => <li class="mono">{s}</li>)}
+      </ul>
+      <div class="prose"><Content /></div>
+    </article>
+    <footer class="mono">
+      <a href="/">← All work</a> · <a href={profile.links[0]?.href}>Get in touch</a>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  main { max-width: 680px; }
+  .back { padding: 40px 0 8vh; }
+  .back a { text-decoration: none; }
+  h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 6px 0 16px; font-weight: 650; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 40px; }
+  .stack li { border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 99px; padding: 2px 10px; }
+  .prose :global(h2) { font-size: 19px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+  .prose :global(p), .prose :global(li) { font-size: 17px; line-height: 1.65; }
+  .prose :global(p) { margin: 0 0 14px; }
+  footer { padding: 48px 0; }
+</style>
