@@ -80,11 +80,6 @@ export const more: Tile[] = [
     cta: 'GitHub',
   },
   {
-    title: 'world-gen',
-    context: 'Not public yet',
-    line: 'An isometric city builder where roads draw themselves from the paths villagers wear.',
-  },
-  {
     title: 'dygma-drills',
     context: 'Not public yet',
     line: 'Typing, navigation and shortcut drills that read a Bazecor layout export.',
