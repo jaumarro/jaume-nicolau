@@ -24,6 +24,10 @@ diagram:
 - Users ask their own questions and get answers with sources.
 - Long jobs show their progress, can be cancelled, and fail with a way to recover.
 
+## My part
+
+I took it from a one-URL prototype to a tool people relied on: I extended the crawler past the homepage, added the timeouts, stop control and recovery paths that made failures visible, and fanned news scraping out in parallel to keep jobs under a minute.
+
 ## The problem
 
 Researching a company took hours: its site, its products, its positioning, what had just happened to it, all stitched together by hand. The alternatives were analysts or data providers, expensive and often stale. The bet: crawl the web, hand it to an LLM, and get a usable briefing on any domain in under a minute.
