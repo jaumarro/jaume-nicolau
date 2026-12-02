@@ -22,16 +22,12 @@ const html = `<!doctype html>
   .text { flex: 1; padding: 76px 72px; display: flex; flex-direction: column; }
   h1 { font-size: 76px; line-height: 1; letter-spacing: -0.03em; font-weight: 650; margin: 0; }
   .role { font-size: 34px; margin: 18px 0 0; }
-  .pitch { font-size: 28px; line-height: 1.4; color: #55524c; margin: 40px 0 0; }
-  .url { margin-top: auto; font: 22px ui-monospace, SFMono-Regular, Menlo, monospace; color: #55524c; }
-</style>
+  .pitch { font-size: 28px; line-height: 1.4; color: #55524c; margin: 40px 0 0; }</style>
 <div class="portrait">${svg}</div>
 <div class="text">
   <h1>Jaume Nicolau</h1>
   <p class="role">Senior AI Product Engineer</p>
-  <p class="pitch">I take a rough idea, build the first version, and make it reliable enough for people to use every day.</p>
-  <p class="url">jaumenicolau.dev</p>
-</div>`;
+  <p class="pitch">I take a rough idea, build the first version, and obsess over every detail of the experience until people love using it.</p></div>`;
 
 const dir = mkdtempSync(join(tmpdir(), 'og-'));
 const page = join(dir, 'og.html');

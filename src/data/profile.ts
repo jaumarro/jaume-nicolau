@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Jaume Nicolau',
   role: 'Senior AI Product Engineer',
-  pitch: 'I’m a builder at heart. I like taking a rough idea, building the first version, and making it reliable enough for people to use every day.',
+  pitch: 'I’m a builder at heart. I take a rough idea, build the first version, and obsess over every detail of the experience until people love using it.',
   proof: [
     'At Graphy, I designed the agent harness behind chart generation and built point and edit, the SDK’s in-chart editor. At FounderNest, I helped turn a URL-to-summary prototype into a company research tool that cites its sources.',
   ],
