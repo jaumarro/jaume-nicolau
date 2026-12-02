@@ -15,10 +15,10 @@ interface Props {
 
 const { study } = Astro.props;
 const { Content } = await render(study);
-const { title, company, role, period, stack, shot } = study.data;
+const { title, company, role, period, summary, stack, shot } = study.data;
 ---
 
-<Base title={`${title} · ${profile.name}`} description={`${company}, ${role}. ${title}.`} type="article">
+<Base title={`${title} · ${profile.name}`} description={summary} type="article">
   <main class="wrap">
     <nav class="back mono"><a href="/">← {profile.name}</a></nav>
     <article>

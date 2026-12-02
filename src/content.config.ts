@@ -9,6 +9,8 @@ const caseStudies = defineCollection({
     company: z.string(),
     role: z.string(),
     period: z.string(),
+    // The meta description and link preview text, one or two sentences.
+    summary: z.string(),
     stack: z.array(z.string()),
     shot: z
       .object({

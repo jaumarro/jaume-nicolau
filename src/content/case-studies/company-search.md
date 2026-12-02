@@ -3,6 +3,7 @@ title: Company search fast enough to autocomplete
 company: FounderNest
 role: Senior Product Engineer
 period: 2022 to 2025
+summary: Autocomplete over 50M+ companies at FounderNest with MongoDB Atlas Search. The hard part was merging duplicate records into one company per website URL.
 stack: [MongoDB, Atlas Search, PostgreSQL, RabbitMQ, Node.js, TypeScript]
 diagram:
   nodes: [data sources, merge by URL, MongoDB (companies), cron, RabbitMQ, Atlas Search index, autocomplete, PostgreSQL (app data)]

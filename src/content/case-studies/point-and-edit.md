@@ -3,6 +3,7 @@ title: Point and edit, click any part of a chart to change it
 company: Graphy
 role: Senior AI Product Engineer
 period: '2026'
+summary: How I designed point and edit for the Graphy SDK. Press any part of a chart and a menu opens with only what it can change, and selections keep pointing at the right data after every recompute.
 stack: [TypeScript, React, Graphy SDK, Storybook, ADRs]
 shot:
   light: /work/point-and-edit-light.webp

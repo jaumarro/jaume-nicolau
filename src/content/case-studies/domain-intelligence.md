@@ -3,6 +3,7 @@ title: A company briefing from a URL, in under a minute
 company: FounderNest
 role: Senior Product Engineer
 period: 2022 to 2025
+summary: How a one-URL prototype at FounderNest became a company research tool. A domain becomes a cited briefing in under a minute, and long jobs show progress, can be stopped and recover.
 stack: [Node.js, TypeScript, RabbitMQ, BullMQ, AWS Lambda, S3, WebSockets, LLMs]
 diagram:
   nodes: [domain, crawler, queue, workers, news fan-out (Lambda), LLM, cache (S3), briefing]
