@@ -1,0 +1,178 @@
+---
+import svg from '../assets/portrait.svg?raw';
+import source from '../assets/portrait-source.webp';
+
+interface Props {
+  alt: string;
+}
+
+const { alt } = Astro.props;
+// Right-click on the portrait always plays a random entrance; this also plays one on load.
+const ENTRANCE_ON_LOAD = false;
+---
+
+<div class="portrait-wrap">
+<figure
+  class="portrait"
+  role="img"
+  aria-label={alt}
+  data-source={source.src}
+  data-entrance-on-load={ENTRANCE_ON_LOAD ? '' : undefined}
+  set:html={svg}
+/>
+<!-- Hides the tones before first paint so the entrance never flashes the finished image. -->
+<script is:inline>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const figure = document.currentScript.previousElementSibling;
+    if (!figure.hasAttribute('data-entrance-on-load')) return;
+    figure.dataset.fx = 'pending';
+    setTimeout(() => { if (figure.dataset.fx === 'pending') delete figure.dataset.fx; }, 3000);
+  })();
+</script>
+<p class="hint mono" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
+    <path d="M5 1h7v1H5zM4 2h1v12H4zM12 2h1v12h-1zM5 14h7v1H5zM8 1h1v5H8zM4 6h9v1H4zM5 2h3v4H5z" />
+  </svg>
+  <span>effect</span>
+  <span class="sep">·</span>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
+    <path d="M5 1h7v1H5zM4 2h1v12H4zM12 2h1v12h-1zM5 14h7v1H5zM8 1h1v5H8zM4 6h9v1H4zM9 2h3v4H9z" />
+  </svg>
+  <span>entrance</span>
+</p>
+</div>
+
+<script>
+  import { CELL, playEffect, isEffectName, type EffectName } from '../scripts/portrait-effects';
+  import {
+    attachHover,
+    isHoverName,
+    loadPalette,
+    type HoverName,
+    type HoverSettings,
+  } from '../scripts/portrait-hover';
+  import { snapPortrait } from '../scripts/portrait-snap';
+
+  // Right-clicking the portrait plays a random entrance out and back in, never the same one twice in a row. The
+  // hover effect is picked at random on each load, and clicking steps through HERO_HOVERS in
+  // order, wrapping round. `?fx=name` and `?hover=name` force the first pick.
+  const HERO_EFFECTS: EffectName[] = [
+    'press',
+    'develop',
+    'scan',
+    'bloom',
+    'grow',
+    'dissolve',
+    'printHead',
+    'wipe',
+    'glitch',
+    'columns',
+    'pixelSort',
+    'registration',
+  ];
+  const HERO_HOVERS: HoverName[] = [
+    'lens',
+    'color',
+    'repel',
+    'attract',
+    'magnify',
+    'swirl',
+    'trail',
+    'ripple',
+    'wake',
+    'drop',
+    'shockwave',
+    'sonar',
+    'prism',
+  ];
+  const HOVER_SETTINGS: HoverSettings = { radiusScale: 1, falloff: 'gaussian' };
+  function pick<T extends string>(list: T[], param: string, valid: (value: string) => value is T): T | undefined {
+    const forced = new URLSearchParams(location.search).get(param);
+    if (forced && valid(forced)) return forced;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion;
+
+  for (const figure of document.querySelectorAll<HTMLElement>('.portrait')) {
+    const svg = figure.querySelector('svg');
+    if (!svg) continue;
+    snapPortrait(figure, svg);
+
+    const hoverName = canHover ? pick(HERO_HOVERS, 'hover', isHoverName) : undefined;
+    const { width, height } = svg.viewBox.baseVal;
+    let palette: Promise<Uint8ClampedArray> | undefined;
+    const loadColors = (): Promise<Uint8ClampedArray> =>
+      (palette ??= loadPalette(figure.dataset['source'] ?? '', Math.round(width / CELL), Math.round(height / CELL)));
+    const hover = hoverName ? attachHover(figure, svg, hoverName, HOVER_SETTINGS, loadColors) : undefined;
+    if (hover) {
+      figure.dataset['hover'] = hover.name;
+      figure.addEventListener('click', () => {
+        const next = HERO_HOVERS[(HERO_HOVERS.indexOf(hover.name) + 1) % HERO_HOVERS.length];
+        if (!next) return;
+        hover.setEffect(next);
+        figure.dataset['hover'] = next;
+      });
+    }
+
+    let run = 0;
+    let last: EffectName | undefined;
+    const play = async (effect: EffectName, exit: boolean): Promise<void> => {
+      const current = ++run;
+      last = effect;
+      figure.dataset['fx'] = effect;
+      hover?.setEnabled(false);
+      if (exit) {
+        await playEffect(svg, effect, 'out');
+        if (current !== run) return;
+      }
+      await playEffect(svg, effect);
+      if (current !== run) return;
+      delete figure.dataset['fx'];
+      hover?.setEnabled(true);
+    };
+
+    if (!reducedMotion) {
+      figure.addEventListener('contextmenu', (event) => {
+        event.preventDefault();
+        const others = HERO_EFFECTS.filter((name) => name !== last);
+        const next = others[Math.floor(Math.random() * others.length)];
+        if (next) void play(next, true);
+      });
+    }
+
+    const effect = pick(HERO_EFFECTS, 'fx', isEffectName);
+    if (figure.dataset['fx'] === 'pending' && effect) void play(effect, false);
+  }
+</script>
+
+<style>
+  .portrait {
+    position: relative; margin: 0; width: 400px; height: 460px;
+    border: 1px solid color-mix(in srgb, var(--line) 32%, transparent);
+    border-radius: var(--radius); overflow: hidden; background: #0a0a0a;
+  }
+  @media (max-width: 760px) { .portrait { width: 100%; max-width: 400px; height: auto; aspect-ratio: 400 / 460; } }
+  /* Drawn at its own pixel size and cropped, never scaled; the offsets round to whole
+     pixels so the grid stays on the screen's grid. */
+  .portrait :global(svg) {
+    position: absolute; display: block;
+    left: round(down, calc(50% - 200px), 1px); top: round(down, calc(10% - 60px), 1px);
+  }
+  .portrait :global(.ground) { fill: #0a0a0a; }
+  .portrait :global(.tone) { fill: #fff; }
+  .portrait-wrap { width: 400px; max-width: 100%; }
+  /* Always takes its line, so fading in never moves anything. It only shows where the hover
+     effects run, which is when the script has set data-hover. */
+  .hint {
+    display: flex; justify-content: center; align-items: center; gap: 4px; height: 16px; margin: 8px 0 0;
+    font-size: 11px; line-height: 16px; pointer-events: none; opacity: 0; transition: opacity 200ms ease;
+  }
+  .hint svg { display: block; flex: none; }
+  .hint .sep { margin: 0 6px; }
+  .portrait[data-hover] { cursor: pointer; }
+  .portrait[data-hover]:hover ~ .hint { opacity: 1; transition-delay: 400ms; }
+  .portrait[data-fx='pending'] :global(.tone) { opacity: 0; }
+</style>
