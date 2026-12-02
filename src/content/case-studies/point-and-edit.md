@@ -30,7 +30,7 @@ I designed the interaction model and built it on top of the selection API and ed
 
 ## Progressive disclosure
 
-One click opens a short menu beside the element, a double click goes one level deeper, and the background opens the chart's own menu. While you edit, tooltips and annotations step aside so nothing covers what you want to press. Hiding something raised the obvious question of how you get it back, so a hidden legend or axis keeps its rows in the chart's menu, switched off rather than gone.
+One click takes a whole series and opens a short menu beside it. A double click goes one level deeper, to a single point, and a press above a bar takes the whole category. The menu names the selection in the chart's own words, "Quarter: Q4 '25" rather than "Group", and a small selector moves between levels. The background opens the chart's own menu. While you edit, tooltips and annotations step aside so nothing covers what you want to press. Hiding something raised the obvious question of how you get it back, so a hidden legend or axis keeps its rows in the chart's menu, switched off rather than gone.
 
 ## Naming what you pressed
 
@@ -39,10 +39,6 @@ The editor addressed an observation by its row index. Stats, filters and sorts r
 ## On, near, or nothing
 
 A tooltip can always answer with the nearest point. A press cannot: a click between two bars should reach the grid line behind them, not the closest bar. I added tolerances to the hover engine, so it can tell a press on a mark from one merely near it. A line is measured to its stroke, an area by its fill, and two shapes under the cursor answer in paint order. The extra cost on each pointer move is a handful of distance checks.
-
-## Levels, in the chart's words
-
-One click takes the series, a double click takes one point, and a press above a bar takes the whole category. The menu names the selection in the chart's own words, "Quarter: Q4 '25" rather than "Group", and a small selector moves between levels.
 
 ## No empty menus
 
