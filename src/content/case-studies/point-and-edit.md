@@ -7,6 +7,8 @@ stack: [TypeScript, React, Graphy SDK, Storybook, ADRs]
 shot:
   light: /work/point-and-edit-light.webp
   dark: /work/point-and-edit-dark.webp
+  width: 1490
+  height: 800
   caption: Try it in the live demo
   href: https://built-to-be-edited.vercel.app/
 diagram:

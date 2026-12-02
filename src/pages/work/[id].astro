@@ -31,7 +31,7 @@ const { title, company, role, period, stack, shot } = study.data;
         <figure class="shot">
           <picture>
             <source srcset={shot.dark} media="(prefers-color-scheme: dark)" />
-            <img src={shot.light} alt="" width="758" height="400" decoding="async" onerror="this.closest('figure').remove()" />
+            <img src={shot.light} alt="" width={shot.width} height={shot.height} style={`max-width:${shot.width / 2}px`} decoding="async" onerror="this.closest('figure').remove()" />
           </picture>
           <figcaption class="mono">{shot.href ? <a href={shot.href}>{shot.caption} ↗</a> : shot.caption}</figcaption>
         </figure>

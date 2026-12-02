@@ -14,8 +14,11 @@ const caseStudies = defineCollection({
       .object({
         light: z.string(),
         dark: z.string(),
+        // Pixel size of the 2x capture; it displays at half.
+        width: z.number(),
+        height: z.number(),
         caption: z.string(),
-        href: z.string().url().optional(),
+        href: z.url().optional(),
       })
       .optional(),
     diagram: z
