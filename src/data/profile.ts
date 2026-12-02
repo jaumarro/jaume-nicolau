@@ -61,12 +61,12 @@ export const featured: Tile[] = [
 export const more: Tile[] = [
   {
     title: 'reviewer',
-    context: 'Side project · 2026 · not public yet',
+    context: '2026 · not public yet',
     line: 'Reviews my pull requests in rounds, keeps every finding with its proof, and checks each one again after the next push.',
   },
   {
     title: 'claude-usage',
-    context: 'Side project · 2026',
+    context: '2026',
     line: 'A local dashboard for where a Claude subscription goes: tokens, API-equivalent cost, limits and sessions.',
     href: 'https://github.com/jaumarro/claude-usage',
     cta: 'GitHub',
@@ -74,19 +74,19 @@ export const more: Tile[] = [
   },
   {
     title: 'agentic-roadmap',
-    context: 'Side project',
+    context: '2026',
     line: 'A roadmap in YAML that people and coding agents follow from the command line.',
     href: 'https://github.com/jaumarro/agentic-roadmap',
     cta: 'GitHub',
   },
   {
     title: 'world-gen',
-    context: 'Side project · not public yet',
+    context: 'Not public yet',
     line: 'An isometric city builder where roads draw themselves from the paths villagers wear.',
   },
   {
     title: 'dygma-drills',
-    context: 'Side project · not public yet',
+    context: 'Not public yet',
     line: 'Typing, navigation and shortcut drills that read a Bazecor layout export.',
   },
 ];
