@@ -10,6 +10,14 @@ const caseStudies = defineCollection({
     role: z.string(),
     period: z.string(),
     stack: z.array(z.string()),
+    shot: z
+      .object({
+        light: z.string(),
+        dark: z.string(),
+        caption: z.string(),
+        href: z.string().url().optional(),
+      })
+      .optional(),
     diagram: z
       .object({
         nodes: z.array(z.string()),

@@ -15,7 +15,7 @@ interface Props {
 
 const { study } = Astro.props;
 const { Content } = await render(study);
-const { title, company, role, period, stack } = study.data;
+const { title, company, role, period, stack, shot } = study.data;
 ---
 
 <Base title={`${title} · ${profile.name}`} description={`${company}, ${role}. ${title}.`}>
@@ -27,6 +27,15 @@ const { title, company, role, period, stack } = study.data;
       <ul class="stack" aria-label="Stack">
         {stack.map((s) => <li class="mono">{s}</li>)}
       </ul>
+      {shot && (
+        <figure class="shot">
+          <picture>
+            <source srcset={shot.dark} media="(prefers-color-scheme: dark)" />
+            <img src={shot.light} alt="" width="758" height="400" decoding="async" onerror="this.closest('figure').remove()" />
+          </picture>
+          <figcaption class="mono">{shot.href ? <a href={shot.href}>{shot.caption} ↗</a> : shot.caption}</figcaption>
+        </figure>
+      )}
       <div class="prose"><Content /></div>
     </article>
     <footer class="mono">
@@ -42,6 +51,8 @@ const { title, company, role, period, stack } = study.data;
   h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 6px 0 16px; font-weight: 650; }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 40px; }
   .stack li { border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 99px; padding: 2px 10px; }
+  .shot { margin: 0 0 36px; display: flex; flex-direction: column; gap: 8px; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 8px; }
   .prose :global(h2) { font-size: 19px; margin: 36px 0 8px; letter-spacing: -0.01em; }
   .prose :global(p), .prose :global(li) { font-size: 17px; line-height: 1.65; }
   .prose :global(p) { margin: 0 0 14px; }
