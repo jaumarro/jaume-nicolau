@@ -4,6 +4,11 @@ company: Graphy
 role: Senior AI Product Engineer
 period: '2026'
 stack: [TypeScript, React, Graphy SDK, Storybook, ADRs]
+shot:
+  light: /work/point-and-edit-light.webp
+  dark: /work/point-and-edit-dark.webp
+  caption: Try it in the live demo
+  href: https://built-to-be-edited.vercel.app/
 diagram:
   nodes: [press, hover engine, edit target, edit menu registry, overlay menu]
   edges:

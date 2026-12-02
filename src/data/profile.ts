@@ -48,6 +48,8 @@ export const featured: Tile[] = [
     line: 'Press any part of a chart and a menu opens with only what it can change. Selections keep pointing at the right data after every recompute.',
     href: '/work/point-and-edit',
     cta: 'Read the case study',
+    image: '/work/point-and-edit-light.webp',
+    imageDark: '/work/point-and-edit-dark.webp',
   },
   {
     title: 'Domain intelligence',
