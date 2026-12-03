@@ -25,7 +25,7 @@ Users needed to find one company among 50M+ while typing. Results had to arrive 
 
 ## My part
 
-The data team built the Atlas Search index and its ranking score. I built on top of it: the autocomplete that queried the index, the company logos, and the queues that kept the index in sync, including the RabbitMQ client every service ended up using.
+I was the link between the data and the product. The data team built the Atlas Search index and its ranking score; I built the experience that turned 50M+ records into something people loved using: the autocomplete on top of the index, the company logos, and the queues that kept the index in sync, including the RabbitMQ client every service ended up using.
 
 ## Architecture
 
