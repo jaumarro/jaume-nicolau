@@ -51,8 +51,8 @@ export const featured: Tile[] = [
     line: 'Press any part of a chart and a menu opens with only what it can change. Selections keep pointing at the right data after every recompute.',
     href: '/work/point-and-edit',
     cta: 'Read the case study',
-    image: '/work/point-and-edit-light.webp',
-    imageDark: '/work/point-and-edit-dark.webp',
+    image: '/work/point-and-edit-light-thumb.webp',
+    imageDark: '/work/point-and-edit-dark-thumb.webp',
   },
   {
     title: 'Domain intelligence',
@@ -77,7 +77,7 @@ export const more: Tile[] = [
     line: 'Play DOOM inside a Graphy chart. Switch from a heatmap to a radial chart while it runs.',
     href: 'https://doom-graphy.vercel.app/',
     cta: 'Play it',
-    image: '/work/graphy-doom.jpg',
+    image: '/work/graphy-doom.webp',
     imagePosition: 'center',
   },
   {
@@ -117,13 +117,13 @@ export const writing = [
     line: 'Moving the engineering effort from writing code to writing down decisions.',
     href: 'https://graphy.dev/blog/write-the-decision-before-the-code-how-graphy-uses-adrs-to-guide-ai-coding-assistants',
     date: 'Oct 2026',
-    cover: 'https://framerusercontent.com/images/nQQDq5HOR8pUu3y3b18jdte6M.png?width=1733&height=907',
+    cover: 'https://framerusercontent.com/images/nQQDq5HOR8pUu3y3b18jdte6M.png?scale-down-to=512',
   },
   {
     title: 'Can Graphy run DOOM?',
     line: '36,000 rows and a custom SVG renderer turn DOOM into a playable heatmap.',
     href: 'https://graphy.dev/blog/can-graphy-run-doom',    date: 'Sep 2026',
-    cover: 'https://framerusercontent.com/images/oo5R2IZG4BmUHSTl1TXnB9XKl8g.png?width=1080&height=540',
+    cover: 'https://framerusercontent.com/images/oo5R2IZG4BmUHSTl1TXnB9XKl8g.png?scale-down-to=512',
   },
 ];
 
