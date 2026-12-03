@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Vercel sets this to the custom domain once one is added, and to the vercel.app URL until then.
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'jaume-nicolau.vercel.app';
+// Vercel sets this to the production domain; local builds fall back to the same one.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'jaumenicolau.dev';
 
 export default defineConfig({
   site: `https://${productionHost}`,
