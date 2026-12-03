@@ -5,7 +5,7 @@ export const profile = {
   proof: [
     'At Graphy, I designed the agent harness behind chart generation and built point and edit, the SDK’s in-chart editor. At FounderNest, I helped turn a URL-to-summary prototype into a company research tool that cites its sources.',
   ],
-  since: 'I’ve been writing software since 2009, mostly at startups. I work wherever the product needs me, from frontend and backend to infrastructure and AI.',
+  since: 'I’ve been writing software since 2009, mostly at startups. The role I like most sits between messy data, backend processes and the people using them: turning all of it into an experience they value and love.',
   location: 'Based in Mallorca, Spain.',
   // Only true while actively looking: recruiters read it as an invitation.
   openToWork: true,
