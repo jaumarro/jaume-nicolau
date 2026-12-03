@@ -28,6 +28,8 @@ export interface Tile {
   image?: string;
   imageDark?: string;
   imageCaption?: string;
+  // CSS object-position for the inline thumbnail; screenshots read best from the top left.
+  imagePosition?: string;
 }
 
 export const featured: Tile[] = [
@@ -75,6 +77,7 @@ export const more: Tile[] = [
     href: 'https://doom-graphy.vercel.app/',
     cta: 'Play it',
     image: '/work/graphy-doom.jpg',
+    imagePosition: 'center',
   },
   {
     title: 'raise-drills',
