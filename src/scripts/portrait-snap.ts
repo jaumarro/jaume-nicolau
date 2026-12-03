@@ -7,6 +7,8 @@ const CELL_CSS_PX = 3;
 // the bottom, so a box shorter than the photo keeps the top of the head.
 const FOCUS_Y = 0.1;
 const SVG_FOCUS_Y = 0.1;
+// The head sits right of the photo's centre, so a box narrower than the photo centres on it instead.
+const SVG_FOCUS_X = 0.53;
 
 export function snapPortrait(figure: HTMLElement, svg: SVGSVGElement): void {
   const baseWidth = svg.width.baseVal.value;
@@ -23,7 +25,10 @@ export function snapPortrait(figure: HTMLElement, svg: SVGSVGElement): void {
     const originY = box.top + window.scrollY + figure.clientTop;
     const toDeviceGrid = (origin: number, offset: number): number =>
       Math.round((origin + offset) * dpr) / dpr - origin;
-    const left = toDeviceGrid(originX, (figure.clientWidth - width) / 2);
+    const focusedLeft = figure.clientWidth / 2 - width * SVG_FOCUS_X;
+    // Never pulls an edge of the photo inside the box.
+    const coveringLeft = Math.min(0, Math.max(figure.clientWidth - width, focusedLeft));
+    const left = toDeviceGrid(originX, coveringLeft);
     const top = toDeviceGrid(originY, figure.clientHeight * FOCUS_Y - height * SVG_FOCUS_Y);
     svg.style.width = `${width}px`;
     svg.style.height = `${height}px`;
