@@ -124,4 +124,5 @@ export const experience = [
   { company: 'todopatterson', role: 'Senior Backend Developer', period: '2017 to 2019' },
   { company: 'Mandarina Creativos', role: 'Senior Backend Developer', period: '2016 to 2017' },
   { company: 'Sendos Creaciones Digitales', role: 'Web Developer', period: '2010 to 2016' },
+  { company: 'Planeta Web', role: 'Web Developer', period: '2009 to 2010' },
 ];
