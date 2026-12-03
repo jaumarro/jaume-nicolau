@@ -6,15 +6,34 @@ import { profile } from '../data/profile';
 <Base title={`Page not found · ${profile.name}`} description="This page doesn’t exist.">
   <meta slot="head" name="robots" content="noindex" />
   <main class="wrap">
-    <p class="mono">404</p>
-    <h1>This page doesn’t exist.</h1>
+    <canvas class="halftone" aria-hidden="true"></canvas>
+    <h1><span class="visually-hidden">404. </span>This page doesn’t exist.</h1>
     <p>It may have moved when the site did. Everything is linked from the home page.</p>
+    <p class="hint mono" aria-hidden="true">
+      <span class="pointer">Move through the squares. Click to scatter them.</span>
+      <span class="touch">Drag through the squares. Tap to scatter them.</span>
+    </p>
     <p><a href="/">← {profile.name}</a></p>
   </main>
 </Base>
 
+<script>
+  import { mountHalftone404 } from '../scripts/halftone-404';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.halftone');
+  if (canvas) mountHalftone404(canvas);
+</script>
+
 <style>
-  main { max-width: 680px; padding-top: 14vh; }
-  h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 6px 0 16px; font-weight: 650; }
+  main { max-width: 760px; padding-top: 8vh; padding-bottom: 10vh; }
+  .halftone {
+    display: block; width: 100%; height: clamp(160px, 34vw, 300px); margin-bottom: 20px;
+    color: var(--ink); touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none;
+  }
+  h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px; font-weight: 650; }
   p { font-size: 17px; }
+  .hint { font-size: 12px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .touch { display: none; }
+  @media (hover: none) { .pointer { display: none; } .touch { display: inline; } }
 </style>
