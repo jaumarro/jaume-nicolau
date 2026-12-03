@@ -41,6 +41,8 @@ Ranking was a score calculated in the index, so ordering came with the query ins
 
 Company records changed all the time. A cron job picked up changes and pushed them through RabbitMQ queues to be reindexed. Simple on paper. The queues were the hardest part of the whole system to get right.
 
+I wrote the RabbitMQ client our services shared, published as [foundernest-amqp-client](https://github.com/foundernest/amqp-client) (about 17,000 npm downloads in the past year). Its rules are fixed in the client so every service agrees on them: messages are persistent, each one gets three delivery attempts within 24 hours, and failures go to a dead-letter queue kept for 30 days so someone can see why. A dropped connection reconnects with exponential backoff and jitter, and listeners subscribe again on their own.
+
 ## What I learned
 
 Search quality was a data problem before it was a search problem. Once each company had one identity, ranking and autocomplete got easy.
