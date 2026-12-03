@@ -111,6 +111,7 @@ export const writing = [
     title: 'Can Graphy run DOOM?',
     line: '36,000 rows and a custom SVG renderer turn DOOM into a playable heatmap.',
     href: 'https://graphy.dev/blog/can-graphy-run-doom',
+    live: 'https://doom-graphy.vercel.app/',
     date: 'Sep 2026',
     cover: 'https://framerusercontent.com/images/oo5R2IZG4BmUHSTl1TXnB9XKl8g.png?width=1080&height=540',
   },
