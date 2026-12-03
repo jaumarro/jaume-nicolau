@@ -3,13 +3,15 @@ title: Company search fast enough to autocomplete
 company: FounderNest
 role: Senior Product Engineer
 period: 2022 to 2025
-summary: Autocomplete over 50M+ companies at FounderNest with MongoDB Atlas Search. The hard part was merging duplicate records into one company per website URL.
+summary: Autocomplete over 50M+ companies at FounderNest with MongoDB Atlas Search. The hard parts were merging duplicate records into one company per website URL and keeping the index in sync.
 stack: [MongoDB, Atlas Search, PostgreSQL, RabbitMQ, Node.js, TypeScript]
 diagram:
-  nodes: [data sources, merge by URL, MongoDB (companies), cron, RabbitMQ, Atlas Search index, autocomplete, PostgreSQL (app data)]
+  nodes: [data sources, merge by URL, MongoDB (companies), data quality score, cron, RabbitMQ, Atlas Search index, autocomplete, PostgreSQL (app data)]
   edges:
     - [data sources, merge by URL]
     - [merge by URL, MongoDB (companies)]
+    - [MongoDB (companies), data quality score]
+    - [data quality score, Atlas Search index]
     - [cron, MongoDB (companies)]
     - [cron, RabbitMQ]
     - [RabbitMQ, Atlas Search index]
@@ -21,11 +23,15 @@ diagram:
 
 Users needed to find one company among 50M+ while typing. Results had to arrive on every keystroke, and the right company had to come first, even when dozens share a name.
 
+## My part
+
+I built the search: the Atlas Search index behind the autocomplete, the merge of duplicate records into one company per URL, and the queues that kept the index in sync, including the RabbitMQ client every service ended up using. The data team designed the ranking score.
+
 ## Architecture
 
 App data lived in PostgreSQL. Full company records lived in MongoDB. Atlas Search indexes sat on top and served the autocomplete straight from the index, so a keystroke never had to touch the full records. That is where the speed came from.
 
-## The real problem: one company, many records
+## One company, many records
 
 Typos and partial names were the easy part. The index handled them.
 
@@ -33,9 +39,13 @@ Duplicates were not. Company data came from several sources, and each described 
 
 So records had to be merged into one company before they were indexed, and that needed an identity. Names vary, legal names vary, descriptions vary. The website URL turned out to be the most useful property of all: the same everywhere, almost. It became the unique key.
 
-## Ranking
+## Ranking by how much we knew
 
-Ranking was a score calculated in the index, so ordering came with the query instead of being computed afterwards.
+Type "Atlas" and hundreds of companies match. Text relevance alone can't pick between them, and the one a user means is almost never an empty shell with a name and nothing else.
+
+The data team built a score for that. Each company was weighted by the quantity and the quality of the data we had on it, so a well-documented company outranked a bare record with the same name.
+
+The score lived in the index and put the whole collection in order ahead of time. A keystroke didn't rank anything: it only filtered, and the matches were already sorted. Merging duplicates helped here too: one company with all its data scored higher than five fragments of it.
 
 ## Keeping the index in sync
 
@@ -45,4 +55,4 @@ What came out of it was a RabbitMQ client I wrote for all our services to share,
 
 ## What I learned
 
-Search quality was a data problem before it was a search problem. Once each company had one identity, ranking and autocomplete got easy.
+Search quality was a data problem before it was a search problem. Once each company had one identity and a score for how much we knew about it, autocomplete got easy.
