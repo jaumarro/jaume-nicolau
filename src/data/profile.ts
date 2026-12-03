@@ -69,6 +69,23 @@ export const featured: Tile[] = [
 
 export const more: Tile[] = [
   {
+    title: 'Graphy DOOM',
+    context: 'Graphy · 2026',
+    line: 'Play DOOM inside a Graphy chart. Switch from a heatmap to a radial chart while it runs.',
+    href: 'https://doom-graphy.vercel.app/',
+    cta: 'Play it',
+    image: '/work/graphy-doom.jpg',
+  },
+  {
+    title: 'raise-drills',
+    context: '2026',
+    line: 'Typing, layer and shortcut drills on your own Dygma Raise layout, read from a Bazecor export.',
+    href: 'https://raise-drills.vercel.app',
+    cta: 'Try it',
+    image: '/work/raise-drills-light.webp',
+    imageDark: '/work/raise-drills-dark.webp',
+  },
+  {
     title: 'reviewer',
     context: '2026 · not public yet',
     line: 'Reviews my pull requests in rounds, keeps every finding with its proof, and checks each one again after the next push.',
@@ -87,23 +104,6 @@ export const more: Tile[] = [
     line: 'A roadmap in YAML that people and coding agents follow from the command line.',
     href: 'https://github.com/jaumarro/agentic-roadmap',
     cta: 'GitHub',
-  },
-  {
-    title: 'Graphy DOOM',
-    context: '2026',
-    line: 'DOOM, playable, drawn as a Graphy heatmap: 36,000 rows and a custom SVG renderer.',
-    href: 'https://doom-graphy.vercel.app/',
-    cta: 'Play it',
-    image: '/work/graphy-doom.jpg',
-  },
-  {
-    title: 'raise-drills',
-    context: '2026',
-    line: 'Typing, layer and shortcut drills on your own Dygma Raise layout, read from a Bazecor export.',
-    href: 'https://raise-drills.vercel.app',
-    cta: 'Try it',
-    image: '/work/raise-drills-light.webp',
-    imageDark: '/work/raise-drills-dark.webp',
   },
 ];
 
