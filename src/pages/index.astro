@@ -49,17 +49,14 @@ const person = {
       <h2 id="writing" class="mono">Writing · Graphy blog</h2>
       <div class="posts">
         {writing.map((post) => (
-          <div class="post-row">
-            <a class="post" href={post.href}>
-              <img src={post.cover} alt="" width="1080" height="540" loading="lazy" decoding="async" onerror="this.remove()" />
-              <span class="text">
-                <span class="title">{post.title}</span>
-                <span class="what">{post.line}</span>
-              </span>
-              <span class="mono date">{post.date}</span>
-            </a>
-            {post.live ? <a class="live" href={post.live}>Play it ↗</a> : <span class="live" aria-hidden="true"></span>}
-          </div>
+          <a class="post" href={post.href}>
+            <img src={post.cover} alt="" width="1080" height="540" loading="lazy" decoding="async" onerror="this.remove()" />
+            <span class="text">
+              <span class="title">{post.title}</span>
+              <span class="what">{post.line}</span>
+            </span>
+            <span class="mono date">{post.date}</span>
+          </a>
         ))}
       </div>
     </section>
@@ -131,15 +128,7 @@ const person = {
   .post:hover img, .post:focus-visible img { filter: none; opacity: 1; }
   .post .text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
   .post .title { font-weight: 500; }
-  .post-row { display: flex; align-items: center; gap: 16px; }
-  .post-row .post { flex: 1; min-width: 0; }
-  /* Same width on every row, so the dates line up whether or not a row has a link. */
-  .live { flex: none; width: 64px; font-weight: 500; white-space: nowrap; }
   @media (max-width: 760px) {
-    .post-row { flex-direction: column; align-items: flex-start; gap: 0; }
-    .post-row .post { width: calc(100% + 20px); }
-    .live { width: auto; margin: 0 0 6px 114px; }
-    span.live { display: none; }
     .post img { width: 96px; height: 48px; }
     .post .date { display: none; }
   }
