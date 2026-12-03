@@ -3,7 +3,8 @@ export const profile = {
   role: 'Senior AI Product Engineer',
   pitch: 'I’m a builder at heart. I take a rough idea, build the first version, and obsess over every detail of the experience until people love using it.',
   proof: [
-    'At Graphy, I’m one of four engineers building the Graphy SDK, a public charting library for React with over 30,000 npm downloads a month. I designed the agent harness behind chart generation and built point and edit, the SDK’s in-chart editor. At FounderNest, I helped turn a URL-to-summary prototype into a company research tool that cites its sources.',
+    'At Graphy, I’m one of four engineers building the Graphy SDK, a public charting library for React with over 30,000 npm downloads a month. I designed the agent harness behind chart generation and built Point and Edit, which lets you click directly on a chart to edit the part you selected.',
+    'At FounderNest (now Klaro), I helped rebuild the frontend, worked on data ingestion, and built AI features, including a research tool that turns a company URL into a briefing with sources.',
   ],
   since: 'I’ve been writing software since 2009, mostly at startups. I work across the whole product, from messy data and backend systems to the details people interact with, and use AI where it earns its place.',
   location: 'Based in Mallorca, Spain.',
@@ -128,7 +129,7 @@ export const writing = [
 
 export const experience = [
   { company: 'Graphy', role: 'Senior AI Product Engineer', period: '2025 to now' },
-  { company: 'FounderNest', role: 'Senior Product Engineer', period: '2022 to 2025' },
+  { company: 'FounderNest (now Klaro)', role: 'Senior Product Engineer', period: '2022 to 2025' },
   { company: 'Habitissimo', role: 'Senior Fullstack Developer', period: '2020 to 2022' },
   { company: 'Patterson Agency', role: 'Senior Backend Developer', period: '2019 to 2020' },
   { company: 'todopatterson', role: 'Senior Backend Developer', period: '2017 to 2019' },
