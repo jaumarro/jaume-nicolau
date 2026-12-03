@@ -33,6 +33,14 @@ const imageAlt = 'Jaume Nicolau, Senior AI Product Engineer';
   </head>
   <body>
     <slot />
+    <script is:inline>
+      // Inline and last in the body so it runs before images finish; ones already cached skip the fade.
+      for (const img of document.images) {
+        if (img.complete) continue;
+        img.classList.add('fade');
+        img.addEventListener('load', () => img.classList.add('shown'), { once: true });
+      }
+    </script>
   </body>
 </html>
 
@@ -55,4 +63,7 @@ const imageAlt = 'Jaume Nicolau, Senior AI Product Engineer';
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
   .mono { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  img.fade { opacity: 0; transition: opacity 0.4s ease; }
+  img.fade.shown { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { img.fade { transition: none; } }
 </style>
