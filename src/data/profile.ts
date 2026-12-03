@@ -3,7 +3,7 @@ export const profile = {
   role: 'Senior AI Product Engineer',
   pitch: 'I’m a builder at heart. I take a rough idea, build the first version, and obsess over every detail of the experience until people love using it.',
   proof: [
-    'At Graphy, I designed the agent harness behind chart generation and built point and edit, the SDK’s in-chart editor. At FounderNest, I helped turn a URL-to-summary prototype into a company research tool that cites its sources.',
+    'At Graphy, I’m one of four engineers building the Graphy SDK, a public charting library for React with over 30,000 npm downloads a month. I designed the agent harness behind chart generation and built point and edit, the SDK’s in-chart editor. At FounderNest, I helped turn a URL-to-summary prototype into a company research tool that cites its sources.',
   ],
   since: 'I’ve been writing software since 2009, mostly at startups. I work across the whole product, from messy data and backend systems to the details people interact with, and use AI where it earns its place.',
   location: 'Based in Mallorca, Spain.',
