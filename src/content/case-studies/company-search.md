@@ -51,7 +51,7 @@ The score lived in the index and put the whole collection in order ahead of time
 
 A row in an autocomplete is recognised by its logo before its name is read, so every result needed one. We first took them from each company's own site: the favicon, the Open Graph image, the social profiles. It was the duplicates problem again. Every site did it differently, many images were missing, tiny or not a logo at all, and the results were inconsistent.
 
-We settled on the Clearbit Logo API: send a domain, get a logo back. It fit because the URL was already each company's identity. Clearbit has since shut the API down, which is the trade-off of handing a piece of the product to someone else.
+We settled on the Clearbit Logo API: send a domain, get a logo back. It fit because the URL was already each company's identity. When Clearbit shut the API down we moved to [Logokit](https://logokit.com). Either way we cached logos as hard as we could, because a logo almost never changes and every result row needs one.
 
 ## Keeping the index in sync
 
