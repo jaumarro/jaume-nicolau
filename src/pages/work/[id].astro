@@ -16,9 +16,22 @@ interface Props {
 const { study } = Astro.props;
 const { Content } = await render(study);
 const { title, company, role, period, summary, stack, shot } = study.data;
+const articleImage = new URL(shot?.light ?? '/og.png', Astro.site).href;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: summary,
+  image: articleImage,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  author: { '@type': 'Person', name: profile.name, url: new URL('/', Astro.site).href },
+  about: { '@type': 'Organization', name: company },
+  keywords: stack.join(', '),
+};
 ---
 
 <Base title={`${title} · ${profile.name}`} description={summary} type="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(article)} />
   <main class="wrap">
     <nav class="back mono"><a href="/">← {profile.name}</a></nav>
     <article>

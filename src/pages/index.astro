@@ -6,7 +6,6 @@ import { profile, featured, more, writing, experience } from '../data/profile';
 
 const sameAs = profile.links.filter((l) => l.href.startsWith('https://')).map((l) => l.href);
 const person = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
   jobTitle: profile.role,
@@ -17,10 +16,12 @@ const person = {
   address: { '@type': 'PostalAddress', addressRegion: 'Mallorca', addressCountry: 'ES' },
   sameAs,
 };
+// ProfilePage is the type Google reads for a page about one person.
+const profilePage = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: person };
 ---
 
 <Base title={`${profile.name}, ${profile.role}`} description={profile.pitch}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(profilePage)} />
   <main class="wrap">
     <header class="hero">
       <Portrait alt={`Portrait of ${profile.name}`}/>
