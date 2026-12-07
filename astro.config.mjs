@@ -10,7 +10,6 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   // Lets the dev server answer through an ngrok tunnel, for checking on a phone.
   vite: { server: { allowedHosts: ['.ngrok-free.app', '.ngrok-free.dev', '.ngrok.app'] } },
-  output: 'server',
   adapter: vercel({
     webAnalytics: { enabled: true },
   }),
