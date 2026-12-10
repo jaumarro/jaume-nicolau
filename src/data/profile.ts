@@ -15,7 +15,7 @@ export const profile = {
     { label: 'Email', href: 'mailto:jaume.uep@gmail.com' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jaume-nicolau-prohens-9785465a' },
     { label: 'GitHub', href: 'https://github.com/jaumarro' },
-    { label: 'CV', href: '/Jaume-Nicolau-CV.pdf' },
+    { label: 'CV', href: '/cv/' },
   ],
 };
 

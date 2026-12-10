@@ -17,6 +17,7 @@ export const GET: APIRoute = async ({ site }) => {
   const studies = await getCollection('caseStudies');
   const pages = [
     { path: '/', lastmod: lastCommit('src/pages/index.astro', 'src/data/profile.ts') },
+    { path: '/cv/', lastmod: lastCommit('src/pages/cv.astro', 'src/data/cv.md') },
     ...studies.map((s) => ({ path: `/work/${s.id}/`, lastmod: s.filePath ? lastCommit(s.filePath) : undefined })),
   ];
   const urls = pages
