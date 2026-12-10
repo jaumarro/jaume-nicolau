@@ -1,6 +1,5 @@
 ---
 import svg from '../assets/portrait.svg?raw';
-import source from '../assets/portrait-source.webp';
 
 interface Props {
   alt: string;
@@ -16,7 +15,6 @@ const ENTRANCE_ON_LOAD = false;
   class="portrait"
   role="img"
   aria-label={alt}
-  data-source={source.src}
   data-entrance-on-load={ENTRANCE_ON_LOAD ? '' : undefined}
   set:html={svg}
 />
@@ -44,14 +42,8 @@ const ENTRANCE_ON_LOAD = false;
 </div>
 
 <script>
-  import { CELL, playEffect, isEffectName, type EffectName } from '../scripts/portrait-effects';
-  import {
-    attachHover,
-    isHoverName,
-    loadPalette,
-    type HoverName,
-    type HoverSettings,
-  } from '../scripts/portrait-hover';
+  import { playEffect, isEffectName, type EffectName } from '../scripts/portrait-effects';
+  import { attachHover, isHoverName, type HoverName, type HoverSettings } from '../scripts/portrait-hover';
   import { snapPortrait } from '../scripts/portrait-snap';
 
   // Right-clicking the portrait plays a random entrance out and back in, never the same one twice in a row. The
@@ -73,18 +65,15 @@ const ENTRANCE_ON_LOAD = false;
   ];
   const HERO_HOVERS: HoverName[] = [
     'lens',
-    'color',
     'repel',
     'attract',
     'magnify',
     'swirl',
-    'trail',
     'ripple',
     'wake',
     'drop',
     'shockwave',
     'sonar',
-    'prism',
   ];
   const HOVER_SETTINGS: HoverSettings = { radiusScale: 1, falloff: 'gaussian' };
   function pick<T extends string>(list: T[], param: string, valid: (value: string) => value is T): T | undefined {
@@ -102,11 +91,7 @@ const ENTRANCE_ON_LOAD = false;
     snapPortrait(figure, svg);
 
     const hoverName = canHover ? pick(HERO_HOVERS, 'hover', isHoverName) : undefined;
-    const { width, height } = svg.viewBox.baseVal;
-    let palette: Promise<Uint8ClampedArray> | undefined;
-    const loadColors = (): Promise<Uint8ClampedArray> =>
-      (palette ??= loadPalette(figure.dataset['source'] ?? '', Math.round(width / CELL), Math.round(height / CELL)));
-    const hover = hoverName ? attachHover(figure, svg, hoverName, HOVER_SETTINGS, loadColors) : undefined;
+    const hover = hoverName ? attachHover(figure, svg, hoverName, HOVER_SETTINGS) : undefined;
     if (hover) {
       figure.dataset['hover'] = hover.name;
       figure.addEventListener('click', () => {

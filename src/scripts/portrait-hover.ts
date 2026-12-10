@@ -3,9 +3,6 @@
 // and the untouched SVG shows again.
 import { CELL, DOT, portraitOf } from './portrait-effects';
 
-// Matches the crop in scripts/portrait-svg.mjs, so photo colours land on the right cells.
-const CROP = { left: 57, top: 0, width: 1227, height: 1840 };
-
 interface Ripple {
   x: number;
   y: number;
@@ -19,7 +16,6 @@ interface Frame {
   /** 0..1, rises while hovering and falls after leaving. */
   strength: number;
   now: number;
-  heat: Float32Array;
   ripples: Ripple[];
 }
 
@@ -40,8 +36,7 @@ interface Cell {
 }
 
 interface Painter {
-  /** Tint 0..1 mixes white toward the photo's colour at that cell. */
-  square(col: number, row: number, size: number, tint?: number): void;
+  square(col: number, row: number, size: number): void;
   /**
    * Tone at a fractional cell position, blended from its four neighbours. Rounding to the
    * nearest cell instead repeats or skips whole rows at regular intervals, which reads as moiré.
@@ -64,8 +59,6 @@ interface HoverEffect {
   /** Local effects leave every cell outside the radius alone. */
   local: boolean;
   waves?: Waves;
-  /** Waits for the photo's colours before it starts, so it never jumps from white to colour. */
-  needsColor?: boolean;
   cell(c: Cell, f: Frame, p: Painter): void;
 }
 
@@ -111,17 +104,6 @@ const lens: HoverEffect = {
   radius: 20,
   local: true,
   cell: (c, _f, p) => p.square(c.col, c.row, Math.min(DOT, c.level * (1 + 1.2 * c.w))),
-};
-
-const color: HoverEffect = {
-  radius: 26,
-  local: true,
-  needsColor: true,
-  // Eased out so the core stays at full colour over most of the radius.
-  cell: (c, _f, p) => {
-    const tint = 1 - (1 - c.w) ** 3;
-    p.square(c.col, c.row, lerp(c.level, DOT, tint * 0.25), tint);
-  },
 };
 
 const repel: HoverEffect = {
@@ -259,47 +241,17 @@ const sonar: HoverEffect = {
   },
 };
 
-// Rings that carry the photo's colour across the grid.
-const prism: HoverEffect = {
-  radius: 0,
-  local: false,
-  waves: { life: 1600, spacing: 10 },
-  needsColor: true,
-  cell: (c, f, p) => {
-    let lift = 0;
-    for (const w of f.ripples) {
-      const { age, off } = waveAt(c, f, w, 1600, 35);
-      lift += Math.exp(-(off * off) / 6) * (1 - age);
-    }
-    const tint = Math.min(1, lift);
-    p.square(c.col, c.row, lerp(c.level, DOT, tint * 0.3), tint);
-  },
-};
-
-const trail: HoverEffect = {
-  radius: 0,
-  local: false,
-  needsColor: true,
-  cell: (c, f, p) => {
-    const h = f.heat[c.i] ?? 0;
-    p.square(c.col, c.row, lerp(c.level, DOT, h * 0.8), h);
-  },
-};
-
 export const HOVER_EFFECTS = {
   lens,
-  color,
   repel,
   attract,
   magnify,
   swirl,
-  trail,
   ripple,
   wake,
   drop,
   shockwave,
   sonar,
-  prism,
 } satisfies Record<string, HoverEffect>;
 
 export type HoverName = keyof typeof HOVER_EFFECTS;
@@ -310,38 +262,11 @@ export function isHoverName(value: string): value is HoverName {
   return Object.hasOwn(HOVER_EFFECTS, value);
 }
 
-/** The photo resampled to one RGB colour per cell, pushed to full brightness. */
-export async function loadPalette(url: string, cols: number, rows: number): Promise<Uint8ClampedArray> {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
-  const canvas = document.createElement('canvas');
-  canvas.width = cols;
-  canvas.height = rows;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return new Uint8ClampedArray(cols * rows * 4).fill(255);
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(image, CROP.left, CROP.top, CROP.width, CROP.height, 0, 0, cols, rows);
-  const data = ctx.getImageData(0, 0, cols, rows).data;
-  // Skin tones are close to grey; pushing each channel away from the mean makes the colour read.
-  const saturation = 1.6;
-  for (let i = 0; i < data.length; i += 4) {
-    const rgb = [data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0];
-    const mean = rgb.reduce((sum, v) => sum + v, 0) / 3;
-    const vivid = rgb.map((v) => Math.max(0, mean + (v - mean) * saturation));
-    const gain = 255 / Math.max(1, ...vivid);
-    vivid.forEach((v, k) => (data[i + k] = v * gain));
-  }
-  return data;
-}
-
 export function attachHover(
   figure: HTMLElement,
   svg: SVGSVGElement,
   name: HoverName,
   settings: HoverSettings,
-  /** Called on the first hover, so the photo is only fetched once someone points at it. */
-  palette?: () => Promise<Uint8ClampedArray>,
 ): HoverControl {
   let current = name;
   let effect: HoverEffect = HOVER_EFFECTS[name];
@@ -361,11 +286,7 @@ export function attachHover(
     return lerp(top, bottom, ty);
   };
 
-  let colors: Uint8ClampedArray | null = null;
-  let paletteRequested = false;
-  const ready = (): boolean => !effect.needsColor || colors !== null;
-
-  const frame: Frame = { x: 0, y: 0, strength: 0, now: 0, heat: new Float32Array(cols * rows), ripples: [] };
+  const frame: Frame = { x: 0, y: 0, strength: 0, now: 0, ripples: [] };
   const target = { x: 0, y: 0 };
   let hovering = false;
   let { waves } = effect;
@@ -374,21 +295,12 @@ export function attachHover(
   let ctx: CanvasRenderingContext2D | null = null;
   let raf = 0;
 
-  const tinted: { x: number; y: number; s: number; fill: string }[] = [];
   const painter: Painter = {
     sample,
-    square(col, row, size, tint = 0) {
+    square(col, row, size) {
       if (!ctx || size < 0.5) return;
       const s = Math.min(DOT, size);
-      const x = col * CELL + DOT / 2 - s / 2;
-      const y = row * CELL + DOT / 2 - s / 2;
-      const base = (row * cols + col) * 4;
-      if (tint <= 0.01 || !colors || col < 0 || col >= cols) {
-        ctx.rect(x, y, s, s);
-        return;
-      }
-      const mix = (channel: number): number => Math.round(lerp(255, colors?.[base + channel] ?? 255, tint));
-      tinted.push({ x, y, s, fill: `rgb(${mix(0)} ${mix(1)} ${mix(2)})` });
+      ctx.rect(col * CELL + DOT / 2 - s / 2, row * CELL + DOT / 2 - s / 2, s, s);
     },
   };
 
@@ -404,7 +316,6 @@ export function attachHover(
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(canvas.width / (cols * CELL), 0, 0, canvas.height / (rows * CELL), 0, 0);
     ctx.beginPath();
-    tinted.length = 0;
     for (let i = 0; i < cols * rows; i++) {
       cell.i = i;
       cell.col = i % cols;
@@ -420,34 +331,6 @@ export function attachHover(
     }
     ctx.fillStyle = '#fff';
     ctx.fill();
-    for (const t of tinted) {
-      ctx.fillStyle = t.fill;
-      ctx.fillRect(t.x, t.y, t.s, t.s);
-    }
-  };
-
-  const stamp = (): number => {
-    let hottest = 0;
-    const reach = 9 * settings.radiusScale;
-    for (let i = 0; i < frame.heat.length; i++) {
-      const decayed = (frame.heat[i] ?? 0) * 0.965;
-      frame.heat[i] = decayed;
-      hottest = Math.max(hottest, decayed);
-    }
-    if (!hovering || !ready()) return hottest;
-    for (let row = Math.floor(frame.y - reach); row <= frame.y + reach; row++) {
-      stampRow(row, reach);
-    }
-    return Math.max(hottest, 1);
-  };
-  const stampRow = (row: number, reach: number): void => {
-    if (row < 0 || row >= rows) return;
-    for (let col = Math.floor(frame.x - reach); col <= frame.x + reach; col++) {
-      if (col < 0 || col >= cols) continue;
-      const i = row * cols + col;
-      const h = FALLOFFS[settings.falloff](clamp01(1 - Math.hypot(col - frame.x, row - frame.y) / reach));
-      frame.heat[i] = Math.max(frame.heat[i] ?? 0, h);
-    }
   };
 
   const stop = (): void => {
@@ -462,15 +345,14 @@ export function attachHover(
     frame.now = now;
     frame.x = lerp(frame.x, target.x, 0.3);
     frame.y = lerp(frame.y, target.y, 0.3);
-    frame.strength += ((hovering && ready() ? 1 : 0) - frame.strength) * 0.12;
-    const hottest = effect === trail ? stamp() : 0;
-    if (waves?.pulse && hovering && ready() && now - lastPulse > waves.pulse) {
+    frame.strength += ((hovering ? 1 : 0) - frame.strength) * 0.12;
+    if (waves?.pulse && hovering && now - lastPulse > waves.pulse) {
       frame.ripples.push({ x: frame.x, y: frame.y, born: now });
       lastPulse = now;
     }
     frame.ripples = frame.ripples.filter((r) => now - r.born < (waves?.life ?? 0));
     render();
-    const settled = !hovering && frame.strength < 0.002 && hottest < 0.01 && frame.ripples.length === 0;
+    const settled = !hovering && frame.strength < 0.002 && frame.ripples.length === 0;
     if (settled) stop();
     else raf = requestAnimationFrame(tick);
   };
@@ -515,17 +397,13 @@ export function attachHover(
     hovering = true;
     const last = frame.ripples.at(-1);
     const moved = !last || Math.hypot(at.x - last.x, at.y - last.y) > (waves?.spacing ?? 0);
-    if (waves && moved && ready()) frame.ripples.push({ ...at, born: performance.now() });
+    if (waves && moved) frame.ripples.push({ ...at, born: performance.now() });
     target.x = at.x;
     target.y = at.y;
-    if (palette && !paletteRequested) {
-      paletteRequested = true;
-      void palette().then((p) => (colors = p));
-    }
     if (!canvas) start();
   });
   figure.addEventListener('pointerdown', (event) => {
-    if (enabled && waves && ready()) frame.ripples.push({ ...toCells(event), born: performance.now() });
+    if (enabled && waves) frame.ripples.push({ ...toCells(event), born: performance.now() });
   });
   figure.addEventListener('pointerleave', () => {
     hovering = false;
@@ -540,7 +418,6 @@ export function attachHover(
       effect = HOVER_EFFECTS[next];
       waves = effect.waves;
       frame.ripples = [];
-      frame.heat.fill(0);
       lastPulse = Number.NEGATIVE_INFINITY;
     },
     setEnabled(on) {
@@ -549,7 +426,6 @@ export function attachHover(
       hovering = false;
       frame.strength = 0;
       frame.ripples = [];
-      frame.heat.fill(0);
       stop();
     },
   };
