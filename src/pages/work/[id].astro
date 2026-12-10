@@ -30,7 +30,7 @@ const article = {
 };
 ---
 
-<Base title={`${title} · ${profile.name}`} description={summary} type="article">
+<Base title={`${title} · ${profile.name}`} description={summary} type="article" markdown={`/work/${study.id}.md`}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(article)} />
   <main class="wrap">
     <nav class="back mono"><a href="/">← {profile.name}</a></nav>

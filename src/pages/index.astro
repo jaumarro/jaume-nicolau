@@ -8,7 +8,7 @@ import { profilePage } from '../data/schema';
 const schema = JSON.stringify(profilePage(Astro.site));
 ---
 
-<Base title={`${profile.name}, ${profile.role}`} description={profile.pitch}>
+<Base title={`${profile.name}, ${profile.role}`} description={profile.pitch} markdown="/index.md">
   <script slot="head" type="application/ld+json" set:html={schema} />
   <main class="wrap">
     <header class="hero">
