@@ -1,12 +1,12 @@
 export const profile = {
   name: 'Jaume Nicolau',
   role: 'Senior AI Product Engineer',
-  pitch: 'I’m a builder at heart. I take a rough idea, build the first version, and obsess over every detail of the experience until people love using it.',
+  pitch: 'I take a rough idea and build the first version, from the messy data underneath to the screen people use.',
   proof: [
     'At Graphy, I’m one of four engineers building the Graphy SDK, a public charting library for React with over 30,000 npm downloads a month. I designed the agent harness behind chart generation and built Point and Edit, which lets you click directly on a chart to edit the part you selected.',
     'At FounderNest (now Klaro), I helped rebuild the frontend, worked on data ingestion, and built AI features, including a research tool that turns a company URL into a briefing with sources.',
   ],
-  since: 'I’ve been writing software since 2009, mostly at startups. I work across the whole product, from messy data and backend systems to the details people interact with, and use AI where it earns its place.',
+  since: 'I’ve been writing software since 2009, mostly at startups.',
   location: 'Based in Mallorca, Spain.',
   // Only true while actively looking: recruiters read it as an invitation.
   openToWork: true,
