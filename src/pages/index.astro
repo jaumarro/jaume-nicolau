@@ -3,25 +3,13 @@ import Base from '../layouts/Base.astro';
 import Tile from '../components/Tile.astro';
 import Portrait from '../components/Portrait.astro';
 import { profile, featured, more, writing, experience } from '../data/profile';
+import { profilePage } from '../data/schema';
 
-const sameAs = profile.links.filter((l) => l.href.startsWith('https://')).map((l) => l.href);
-const person = {
-  '@type': 'Person',
-  name: profile.name,
-  jobTitle: profile.role,
-  description: profile.pitch,
-  url: new URL('/', Astro.site).href,
-  image: new URL('/og.png', Astro.site).href,
-  worksFor: { '@type': 'Organization', name: experience[0]?.company },
-  address: { '@type': 'PostalAddress', addressRegion: 'Mallorca', addressCountry: 'ES' },
-  sameAs,
-};
-// ProfilePage is the type Google reads for a page about one person.
-const profilePage = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: person };
+const schema = JSON.stringify(profilePage(Astro.site));
 ---
 
 <Base title={`${profile.name}, ${profile.role}`} description={profile.pitch}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(profilePage)} />
+  <script slot="head" type="application/ld+json" set:html={schema} />
   <main class="wrap">
     <header class="hero">
       <Portrait alt={`Portrait of ${profile.name}`}/>
