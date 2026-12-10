@@ -2,9 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { Content } from '../data/cv.md';
 import { profile } from '../data/profile';
+import { profilePage } from '../data/schema';
+
+const schema = JSON.stringify(profilePage(Astro.site));
 ---
 
 <Base title={`${profile.name}, CV`} description={profile.pitch} markdown="/cv.md">
+  <script slot="head" type="application/ld+json" set:html={schema} />
   <main class="cv">
     <Content />
   </main>
