@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content } from '../data/cv.md';
+import { profile } from '../data/profile';
+---
+
+<Base title={`${profile.name}, CV`} description={profile.pitch}>
+  <main class="cv">
+    <Content />
+  </main>
+</Base>
+
+<style>
+  .cv { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+  .cv :global(h1) { font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 650; margin: 0 0 8px; }
+  .cv :global(h1 + p) { color: var(--muted); margin: 0; }
+  .cv :global(h1 + p strong) { color: var(--ink); font-size: 1.15em; font-weight: 500; }
+  .cv :global(h2) {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+    border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 40px 0 16px;
+  }
+  .cv :global(h3) { font-size: 17px; font-weight: 600; margin: 24px 0 0; }
+  .cv :global(h3 + p) { color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+  .cv :global(p) { margin: 0 0 10px; }
+  .cv :global(ul) { margin: 0 0 10px; padding-left: 18px; }
+  .cv :global(li) { margin: 0 0 6px; }
+  .cv :global(strong) { font-weight: 600; }
+
+  @page { size: A4; margin: 14mm 16mm; }
+  @media print {
+    :global(:root) { --bg: #fff; --ink: #000; --muted: #444; --line: #000; color-scheme: light; }
+    /* The system UI font's PDF glyph metrics make text extraction split words apart. */
+    :global(body) { font: 9.6pt/1.4 Helvetica, Arial, sans-serif; }
+    .cv { max-width: none; padding: 0; }
+    .cv :global(a) { text-decoration: none; }
+    /* The label alone loses the address once the PDF is flattened to text. */
+    .cv :global(a[href*='linkedin.com/in/'])::after { content: ' (' attr(href) ')'; white-space: nowrap; }
+    .cv :global(h1) { font-size: 22pt; letter-spacing: -0.01em; margin-bottom: 4pt; }
+    .cv :global(h1 + p) { margin-bottom: 8pt; }
+    .cv :global(h2) { font-size: 9pt; margin: 14pt 0 6pt; padding-bottom: 3pt; break-after: avoid; }
+    .cv :global(h3) { font-size: 10.5pt; margin: 9pt 0 0; break-after: avoid; }
+    .cv :global(h3 + p) { font-size: 9pt; margin: 0 0 4pt; break-after: avoid; }
+    .cv :global(p) { margin-bottom: 5pt; }
+    .cv :global(ul) { margin-bottom: 5pt; }
+    .cv :global(li) { margin-bottom: 3pt; break-inside: avoid; }
+  }
+</style>
