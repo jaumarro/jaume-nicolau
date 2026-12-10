@@ -1,5 +1,6 @@
 ---
 import svg from '../assets/portrait.svg?raw';
+import tint from '../assets/portrait-tint.png';
 
 interface Props {
   alt: string;
@@ -15,6 +16,7 @@ const ENTRANCE_ON_LOAD = false;
   class="portrait"
   role="img"
   aria-label={alt}
+  style={`--tint: url(${tint.src})`}
   data-entrance-on-load={ENTRANCE_ON_LOAD ? '' : undefined}
   set:html={svg}
 />
@@ -148,8 +150,17 @@ const ENTRANCE_ON_LOAD = false;
     position: absolute; display: block;
     left: round(down, calc(50% - 200px), 1px); top: round(down, calc(10% - 60px), 1px);
   }
-  .portrait :global(.ground) { fill: #0a0a0a; }
   .portrait :global(.tone) { fill: #fff; }
+  /* One colour per cell multiplied over the grid: white squares take it, the grey ground a darker
+     shade of it. Laid over the hover canvas too, and placed wherever the script snaps the SVG. */
+  .portrait { isolation: isolate; }
+  .portrait::after {
+    content: ''; position: absolute; pointer-events: none; mix-blend-mode: multiply;
+    left: var(--grid-left, round(down, calc(50% - 200px), 1px));
+    top: var(--grid-top, round(down, calc(10% - 60px), 1px));
+    width: var(--grid-width, 399px); height: var(--grid-height, 600px);
+    background: var(--tint) 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
+  }
   .portrait-wrap { width: 400px; max-width: 100%; }
   /* Always takes its line, so fading in never moves anything. It only shows where the hover
      effects run, which is when the script has set data-hover. */

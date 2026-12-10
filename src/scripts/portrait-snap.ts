@@ -34,6 +34,11 @@ export function snapPortrait(figure: HTMLElement, svg: SVGSVGElement): void {
     svg.style.height = `${height}px`;
     svg.style.left = `${left}px`;
     svg.style.top = `${top}px`;
+    // The colour layer is a pseudo-element, so it can only follow the grid through these.
+    figure.style.setProperty('--grid-left', `${left}px`);
+    figure.style.setProperty('--grid-top', `${top}px`);
+    figure.style.setProperty('--grid-width', `${width}px`);
+    figure.style.setProperty('--grid-height', `${height}px`);
   };
 
   place();

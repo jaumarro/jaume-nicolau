@@ -286,6 +286,8 @@ export function attachHover(
     return lerp(top, bottom, ty);
   };
 
+  const groundRect = svg.querySelector('.ground');
+  const ground = groundRect ? getComputedStyle(groundRect).fill : '#0a0a0a';
   const frame: Frame = { x: 0, y: 0, strength: 0, now: 0, ripples: [] };
   const target = { x: 0, y: 0 };
   let hovering = false;
@@ -312,7 +314,7 @@ export function attachHover(
     cell.radius = radius;
     cell.field = (distance) => frame.strength * falloff(clamp01(1 - distance / radius));
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#0a0a0a';
+    ctx.fillStyle = ground;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(canvas.width / (cols * CELL), 0, 0, canvas.height / (rows * CELL), 0, 0);
     ctx.beginPath();
