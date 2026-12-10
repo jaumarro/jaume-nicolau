@@ -108,6 +108,8 @@ export const more: Tile[] = [
     line: 'A roadmap in YAML that people and coding agents follow from the command line.',
     href: 'https://github.com/jaumarro/agentic-roadmap',
     cta: 'GitHub',
+    image: 'https://raw.githubusercontent.com/jaumarro/agentic-roadmap/main/docs/assets/viewer-light.png',
+    imageDark: 'https://raw.githubusercontent.com/jaumarro/agentic-roadmap/main/docs/assets/viewer-dark.png',
   },
 ];
 
