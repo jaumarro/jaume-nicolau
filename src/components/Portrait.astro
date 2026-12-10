@@ -17,6 +17,7 @@ const ENTRANCE_ON_LOAD = false;
   role="img"
   aria-label={alt}
   style={`--tint: url(${tint.src})`}
+  data-tint={tint.src}
   data-entrance-on-load={ENTRANCE_ON_LOAD ? '' : undefined}
   set:html={svg}
 />
@@ -152,7 +153,8 @@ const ENTRANCE_ON_LOAD = false;
   }
   .portrait :global(.tone) { fill: #fff; }
   /* One colour per cell multiplied over the grid: white squares take it, the grey ground a darker
-     shade of it. Laid over the hover canvas too, and placed wherever the script snaps the SVG. */
+     shade of it. Placed wherever the script snaps the SVG. The hover canvas paints the same layer
+     itself, so the colour can move with the image, and hides this one while it is up. */
   .portrait { isolation: isolate; }
   .portrait::after {
     content: ''; position: absolute; pointer-events: none; mix-blend-mode: multiply;
@@ -161,6 +163,7 @@ const ENTRANCE_ON_LOAD = false;
     width: var(--grid-width, 399px); height: var(--grid-height, 600px);
     background: var(--tint) 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
   }
+  .portrait[data-painting]::after { display: none; }
   .portrait-wrap { width: 400px; max-width: 100%; }
   /* Always takes its line, so fading in never moves anything. It only shows where the hover
      effects run, which is when the script has set data-hover. */
