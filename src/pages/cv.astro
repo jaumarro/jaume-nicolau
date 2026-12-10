@@ -10,6 +10,10 @@ const schema = JSON.stringify(profilePage(Astro.site));
 <Base title={`${profile.name}, CV`} description={profile.pitch} markdown="/cv.md">
   <script slot="head" type="application/ld+json" set:html={schema} />
   <main class="cv">
+    <nav class="bar mono">
+      <a href="/">← {profile.name}</a>
+      <a href="/Jaume-Nicolau-CV.pdf" download>Download PDF</a>
+    </nav>
     <Content />
   </main>
 </Base>
@@ -29,6 +33,8 @@ const schema = JSON.stringify(profilePage(Astro.site));
   .cv :global(ul) { margin: 0 0 10px; padding-left: 18px; }
   .cv :global(li) { margin: 0 0 6px; }
   .cv :global(strong) { font-weight: 600; }
+  .bar { display: flex; justify-content: space-between; margin: 0 0 40px; }
+  .bar a { text-decoration: none; }
 
   @page { size: A4; margin: 14mm 16mm; }
   @media print {
@@ -36,6 +42,7 @@ const schema = JSON.stringify(profilePage(Astro.site));
     /* The system UI font's PDF glyph metrics make text extraction split words apart. */
     :global(body) { font: 9.6pt/1.4 Helvetica, Arial, sans-serif; }
     .cv { max-width: none; padding: 0; }
+    .bar { display: none; }
     .cv :global(a) { text-decoration: none; }
     /* The label alone loses the address once the PDF is flattened to text. */
     .cv :global(a[href*='linkedin.com/in/'])::after { content: ' (' attr(href) ')'; white-space: nowrap; }
