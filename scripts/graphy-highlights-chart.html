@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html, body { margin: 0; overflow: hidden; }
+      #graph { width: 100vw; height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div id="graph"></div>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://cdn.jsdelivr.net/npm/react@19.2.0/+esm",
+          "react/jsx-runtime": "https://cdn.jsdelivr.net/npm/react@19.2.0/jsx-runtime/+esm",
+          "react-dom": "https://cdn.jsdelivr.net/npm/react-dom@19.2.0/+esm",
+          "react-dom/client": "https://cdn.jsdelivr.net/npm/react-dom@19.2.0/client/+esm",
+          "@graphysdk/react": "https://cdn.jsdelivr.net/npm/@graphysdk/react@1.9.0-beta.1792771858169/dist/index.browser.mjs"
+        }
+      }
+    </script>
+    <script type="module">
+      import { createElement } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import {
+        GraphProvider, GraphRenderer, annotation, config, createSpec, geom, pipe, scale, style, styles, token,
+      } from '@graphysdk/react';
+
+      // ?scheme=dark&text=0.8 renders the dark variant with smaller text. The chart fills the window,
+      // so the window size is the image size.
+      const params = new URLSearchParams(location.search);
+      const scheme = params.get('scheme') ?? 'light';
+      const textScale = Number(params.get('text') ?? 1);
+
+      const data = {
+        columns: [{ key: 'month' }, { key: 'reports' }],
+        rows: [
+          { month: 'Jan', reports: 38 },
+          { month: 'Feb', reports: 42 },
+          { month: 'Mar', reports: 51 },
+          { month: 'Apr', reports: 47 },
+          { month: 'May', reports: 55 },
+          { month: 'Jun', reports: 62 },
+          { month: 'Jul', reports: 54 },
+          { month: 'Aug', reports: 45 },
+          { month: 'Sep', reports: 68 },
+          { month: 'Oct', reports: 84 },
+          { month: 'Nov', reports: 76 },
+          { month: 'Dec', reports: 59 },
+        ],
+      };
+
+      const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+      const note = (text) => ({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] });
+      const month = (eq) => ({ where: { variable: 'month', eq } });
+
+      const spec = pipe(
+        createSpec({ x: 'month', y: 'reports' }),
+        geom.bar(),
+        scale.x(),
+        scale.y.continuous({ domainMin: 0, domainMax: 100 }),
+        annotation.comment({ id: 'supplier', at: { anchorValue: 'Jun' }, content: note('Supplier switch') }),
+        annotation.differenceArrow({
+          id: 'step',
+          start: { anchorValue: 'Aug' },
+          end: { anchorValue: 'Oct' },
+          label: 'relative-difference',
+        }),
+        annotation.pinnedNumber({ id: 'latest', at: { anchorValue: 'Dec' } }),
+        config({
+          legend: { position: 'none' },
+          axes: { x: { grid: { visible: false } }, y: { position: 'left', ticks: { visible: true, mode: 'auto' } } },
+          content: { title: 'Reports generated', subtitle: 'By month, this year', brandMark: { enabled: false } },
+          panel: { overflow: { differenceArrows: { x: 'inside', y: 'inside' } } },
+        }),
+        styles({
+          tokens: {
+            bg: { light: '#eceae4', dark: '#161617' },
+            card: { light: '#fbfaf7', dark: '#232322' },
+            ink: { light: '#141414', dark: '#edebe6' },
+            muted: { light: '#8a8276', dark: '#8f8a80' },
+            grid: { light: '#d6cebd', dark: '#34322e' },
+            bar: { light: '#c0b8a6', dark: '#4a463e' },
+            outline: { light: '#3b372f', dark: '#8f8a80' },
+            from: { light: '#e8a292', dark: '#7d4034' },
+            to: { light: '#b84737', dark: '#e0705a' },
+          },
+          defaults: [
+            style.graph({ fill: token('bg'), strokeWidth: 0, cornerRadius: 0, fontFamily: sans, textScale, padding: { top: 18, right: 20, bottom: 14, left: 14 } }),
+            style.geom.bar({ fill: token('bar'), stroke: token('outline'), strokeWidth: 0.75, cornerRadius: 2 }),
+            style.gridLine.y({ stroke: token('grid'), strokeWidth: 1, dashArray: [3, 3] }),
+            style.panelBorder({ strokeWidth: 0 }),
+            style.panelBorder.bottom({ stroke: token('outline'), strokeWidth: 1.5, dashArray: [] }),
+            style.tickLabel({ textColor: token('muted'), fontSize: 11 }),
+            style.heading.h1({ textColor: token('ink'), fontWeight: 600, fontSize: 16 }),
+            style.heading.h2({ textColor: token('muted'), fontWeight: 400, fontSize: 12 }),
+          ],
+          overrides: [
+            style.geom.bar({ fill: token('from') }, month('Aug')),
+            style.geom.bar({ fill: token('to') }, month('Oct')),
+            style.annotation.differenceArrow({ stroke: token('to'), strokeWidth: 1.5 }),
+            style.annotation.differenceArrow.label({ textColor: token('to'), fill: token('card'), stroke: token('grid'), fontWeight: 700, fontSize: 11 }),
+            style.annotation.comment({ fill: token('to'), stroke: token('bg'), strokeWidth: 2 }),
+            style.annotation.comment.label({ textColor: token('ink'), fill: token('card'), stroke: token('grid'), fontWeight: 600, fontSize: 11 }),
+            style.annotation.pinnedNumber({ fill: token('bar'), stroke: token('bg'), strokeWidth: 2 }),
+            style.annotation.pinnedNumber.label({ textColor: token('ink'), fill: token('card'), stroke: token('grid'), fontWeight: 500, fontSize: 11 }),
+          ],
+        })
+      );
+
+      createRoot(document.getElementById('graph')).render(
+        createElement(
+          GraphProvider,
+          { data, spec, colorScheme: scheme, telemetry: false, onWarnings: (w) => console.warn(JSON.stringify(w)) },
+          createElement(GraphRenderer, { animation: false }),
+        ),
+      );
+    </script>
+  </body>
+</html>

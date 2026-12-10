@@ -9,6 +9,6 @@ npm run dev
 
 `npm run check` typechecks, `npm run build` writes the static site to `dist/`.
 
-The halftone portrait is generated from `src/assets/portrait-source.webp` by `node scripts/portrait-svg.mjs`. The Graphy chart images come from `scripts/graphy-towers-chart.html`, rendered in a browser at 2x.
+The halftone portrait is generated from `src/assets/portrait-source.webp` by `node scripts/portrait-svg.mjs`. The Graphy chart images come from `scripts/graphy-highlights-chart.html`, rendered by `node scripts/graphy-highlights-chart.mjs`.
 
 © Jaume Nicolau. All rights reserved.

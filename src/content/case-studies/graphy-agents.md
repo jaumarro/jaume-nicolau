@@ -6,8 +6,8 @@ period: 2025 to now
 summary: How I designed the agent framework behind Graphy's chart generation, where the LLM decides what to chart and deterministic code computes every number. Chart knowledge from decision theory, Tukey's methods as tools, and eval-gated releases.
 stack: [TypeScript, Vercel AI SDK, Zod, QuickJS, Evalite, MCP, OAuth 2.1, Langfuse]
 shot:
-  light: /work/graphy-towers-wide-light.webp
-  dark: /work/graphy-towers-wide-dark.webp
+  light: /work/graphy-highlights-wide-light.webp
+  dark: /work/graphy-highlights-wide-dark.webp
   width: 1264
   height: 840
   caption: Rendered with the Graphy SDK
