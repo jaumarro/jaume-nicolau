@@ -8,6 +8,13 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 export const CELL = 24;
 export const DOT = 16;
 const LEVELS = 16;
+/**
+ * The ground the squares show on before they settle into the photo. The resting ground is light,
+ * and with the colour layer over it an empty grid still reads as the photo.
+ */
+export const DARK_GROUND = '#0a0a0a';
+/** How long the ground takes to rise from dark once the squares are nearly in. */
+const GROUND_FADE = 600;
 
 export interface Square {
   level: number;
@@ -331,6 +338,7 @@ export function playEffect(svg: SVGSVGElement, name: EffectName, direction: Dire
 
   const animations: Animation[] = [];
   const temporary: SVGElement[] = [];
+  let framesSpan = 0;
   let raf = 0;
   let stopped = false;
   let rejectFrames: ((reason: Error) => void) | null = null;
@@ -372,6 +380,7 @@ export function playEffect(svg: SVGSVGElement, name: EffectName, direction: Dire
       await animation.finished;
     },
     frames(duration, draw) {
+      framesSpan = Math.max(framesSpan, duration);
       return new Promise((resolve, reject) => {
         rejectFrames = reject;
         const start = performance.now();
@@ -392,8 +401,18 @@ export function playEffect(svg: SVGSVGElement, name: EffectName, direction: Dire
   };
 
   const done = EFFECTS[name](stage);
+  // Added after the effect so its delay can follow the effect's length; the exit's mirroring
+  // then darkens the ground first.
+  const ground = svg.querySelector('.ground');
+  const rise = ground
+    ? stage.animate(ground, [{ fill: DARK_GROUND }, { fill: getComputedStyle(ground).fill }], {
+        duration: GROUND_FADE,
+        delay: Math.max(0, Math.max(framesSpan, ...animations.map(end)) - GROUND_FADE / 2),
+        easing: 'ease-in-out',
+      })
+    : undefined;
   if (out) mirrorDelays(animations);
-  return done.then(
+  return Promise.all([done, rise]).then(
     () => {
       restore();
       if (out) svg.style.visibility = 'hidden';
@@ -402,14 +421,20 @@ export function playEffect(svg: SVGSVGElement, name: EffectName, direction: Dire
   );
 }
 
+function spanOf(animation: Animation): { delay: number; duration: number } {
+  const timing = animation.effect?.getTiming();
+  const duration = typeof timing?.duration === 'number' ? timing.duration : 0;
+  return { delay: timing?.delay ?? 0, duration };
+}
+
+function end(animation: Animation): number {
+  const { delay, duration } = spanOf(animation);
+  return delay + duration;
+}
+
 /** Each animation ends where its mirror image would have started. */
 function mirrorDelays(animations: Animation[]): void {
-  const spans = animations.map((animation) => {
-    const timing = animation.effect?.getTiming();
-    const delay = timing?.delay ?? 0;
-    const duration = typeof timing?.duration === 'number' ? timing.duration : 0;
-    return { animation, delay, duration };
-  });
+  const spans = animations.map((animation) => ({ animation, ...spanOf(animation) }));
   const total = Math.max(0, ...spans.map((s) => s.delay + s.duration));
   for (const { animation, delay, duration } of spans) {
     animation.effect?.updateTiming({ delay: total - delay - duration });
