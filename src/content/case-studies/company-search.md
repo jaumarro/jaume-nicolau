@@ -25,11 +25,11 @@ Users needed to find one company among 50M+ while typing. Results had to arrive 
 
 ## My part
 
-I was the link between the data and the product. The data team built the Atlas Search index and its ranking score; I built the experience that turned 50M+ records into something people loved using: the autocomplete on top of the index, the company logos, and the queues that kept the index in sync, including the RabbitMQ client every service ended up using.
+I was the link between the data and the product. The data team built the Atlas Search index and its ranking score; I built what people used on top of it: the autocomplete over the index, the company logos, and the queues that kept the index in sync, including the RabbitMQ client every service ended up using.
 
 ## Architecture
 
-App data lived in PostgreSQL. Full company records lived in MongoDB. Atlas Search indexes sat on top and served the autocomplete straight from the index, so a keystroke never had to touch the full records. That is where the speed came from.
+App data lived in PostgreSQL. Full company records lived in MongoDB. Atlas Search indexes sat on top and served the autocomplete straight from the index, so a keystroke never had to touch the full records.
 
 ## One company, many records
 
@@ -55,10 +55,10 @@ We settled on the Clearbit Logo API: send a domain, get a logo back. It fit beca
 
 ## Keeping the index in sync
 
-Company records changed all the time. A cron job picked up changes and pushed them through RabbitMQ queues to be reindexed. Simple on paper. The queues were the hardest part of the whole system to get right.
+Company records changed all the time. A cron job picked up changes and pushed them through RabbitMQ queues to be reindexed. The queues were the hardest part of the whole system to get right.
 
 What came out of it was a RabbitMQ client I wrote for all our services to share, published as [foundernest-amqp-client](https://github.com/foundernest/amqp-client) (about 17,000 npm downloads in the past year). Its rules are fixed in the client so every service agrees on them: messages are persistent, each one gets three delivery attempts within 24 hours, and failures go to a dead-letter queue kept for 30 days so someone can see why. A dropped connection reconnects with exponential backoff and jitter, and listeners subscribe again on their own.
 
 ## What I learned
 
-Search quality was a data problem before it was a search problem. Once each company had one identity and a score for how much we knew about it, autocomplete got easy.
+Once each company had one identity and a score for how much we knew about it, autocomplete got easy.

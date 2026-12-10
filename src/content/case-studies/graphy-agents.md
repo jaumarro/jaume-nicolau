@@ -39,8 +39,6 @@ A user looks at a chart and types "make it monthly and drop Europe". Determinist
 4. **Mistakes become corrections.** Nine typed checks catch made-up columns, empty output and double aggregation, and send the failure back to the model as its next turn.
 5. **After the model.** Deterministic passes validate the result and fix what would render badly. Every number on the chart comes from code.
 
-The rest of the system exists to make those five steps hold.
-
 ## Chart knowledge, without the model
 
 Choosing a chart type is a decision problem, so I treated it as one. The scorer follows Belton and Stewart's *Multiple Criteria Decision Analysis*: a veto for charts that cannot work (a pie with two measures, a funnel with negative values), then an additive value function over three buckets, data shape, encoding and intent. The weights, 0.54, 0.30 and 0.16, come from swing weighting rather than taste, and their ratios sit in the band the book recommends.

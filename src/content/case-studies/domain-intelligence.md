@@ -31,7 +31,7 @@ I took it from a one-URL prototype to a tool people relied on: I extended the cr
 
 ## The problem
 
-Researching a company took hours: its site, its products, its positioning, what had just happened to it, all stitched together by hand. The alternatives were analysts or data providers, expensive and often stale. The bet: crawl the web, hand it to an LLM, and get a usable briefing on any domain in under a minute.
+Researching a company took hours: its site, its products, its positioning, what had just happened to it, all stitched together by hand. The alternatives were analysts or data providers, expensive and often stale. The bet was to crawl the web, hand it to an LLM, and get a usable briefing on any domain in under a minute.
 
 ## Start ugly
 
@@ -45,7 +45,7 @@ So the work moved off the request. Jobs went onto a queue (RabbitMQ, BullMQ), as
 
 ## Failing visibly
 
-Real sites broke things. JavaScript-heavy pages defeated the scraper, and jobs hung. I added timeouts sized to the expected processing window, a stop control for long jobs, and recovery paths shown to the user. Knowing what was happening did more for trust than any change in answer quality.
+Real sites broke things. JavaScript-heavy pages defeated the scraper, and jobs hung. I added timeouts sized to the expected processing window, a stop control for long jobs, and recovery paths shown to the user.
 
 ## News without the slowdown
 
@@ -63,4 +63,4 @@ The same domains were processed again and again. Prompts were fingerprinted, scr
 
 - Load test earlier. Usage arrived before the system was ready for it.
 - Move scraping to serverless from the start. The synchronous scraper held us back longer than it should have.
-- Show new users what the tool can do. Good UX still needs onboarding.
+- Build onboarding that shows new users what the tool can do.

@@ -23,7 +23,7 @@ diagram:
 
 ## The problem
 
-Built-in editing was one of the things meant to set Graphy's SDK apart, and it already had an editor panel. But the panel sat beside or over the chart, and to change a bar's colour you had to find the right section in it. Point and edit lets you press the bar itself. The chart works out what you pressed and opens a menu beside it with only what that thing can change.
+The Graphy SDK already had built-in editing through an editor panel. But the panel sat beside or over the chart, and to change a bar's colour you had to find the right section in it. Point and edit lets you press the bar itself. The chart works out what you pressed and opens a menu beside it with only what that thing can change.
 
 ## My part
 
@@ -31,7 +31,7 @@ I designed the interaction model and built it on top of the selection API and ed
 
 ## Progressive disclosure
 
-One click takes a whole series and opens a short menu beside it. A double click goes one level deeper, to a single point, and a press above a bar takes the whole category. The menu names the selection in the chart's own words, "Quarter: Q4 '25" rather than "Group", and a small selector moves between levels. The background opens the chart's own menu. While you edit, tooltips and annotations step aside so nothing covers what you want to press. Hiding something raised the obvious question of how you get it back, so a hidden legend or axis keeps its rows in the chart's menu, switched off rather than gone.
+One click takes a whole series and opens a short menu beside it. A double click goes one level deeper, to a single point, and a press above a bar takes the whole category. The menu names the selection in the chart's own words, "Quarter: Q4 '25" rather than "Group", and a small selector moves between levels. The background opens the chart's own menu. While you edit, tooltips and annotations step aside so nothing covers what you want to press. A hidden legend or axis keeps its rows in the chart's menu, switched off, so you can bring it back.
 
 ## Naming what you pressed
 
