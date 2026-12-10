@@ -41,8 +41,8 @@ export const featured: Tile[] = [
     href: '/work/graphy-agents',
     cta: 'Read the case study',
     lead: true,
-    image: '/work/graphy-towers-light.webp',
-    imageDark: '/work/graphy-towers-dark.webp',
+    image: '/work/graphy-highlights-light.webp',
+    imageDark: '/work/graphy-highlights-dark.webp',
     imageCaption: 'Rendered with the Graphy SDK',
   },
   {
