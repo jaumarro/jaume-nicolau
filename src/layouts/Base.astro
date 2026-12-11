@@ -1,4 +1,6 @@
 ---
+import { inject } from '@vercel/analytics';
+
 interface Props {
   title: string;
   description: string;
@@ -11,6 +13,8 @@ const { title, description, type = 'website', markdown } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
 const imageAlt = 'Jaume Nicolau, Senior AI Product Engineer';
+
+inject();
 ---
 
 <!doctype html>
