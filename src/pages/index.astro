@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Tile from '../components/Tile.astro';
 import Portrait from '../components/Portrait.astro';
-import { profile, featured, more, writing, experience } from '../data/profile';
+import { profile, featured, more, experience } from '../data/profile';
 import { profilePage } from '../data/schema';
+import { getPosts, postMonth } from '../data/writing';
 
 const schema = JSON.stringify(profilePage(Astro.site));
+const posts = await getPosts();
 ---
 
 <Base title={`${profile.name}, ${profile.role}`} description={profile.pitch} markdown="/index.md">
@@ -35,16 +37,16 @@ const schema = JSON.stringify(profilePage(Astro.site));
     </section>
 
     <section aria-labelledby="writing">
-      <h2 id="writing" class="mono">Writing · Graphy blog</h2>
+      <h2 id="writing" class="mono">Writing</h2>
       <div class="posts">
-        {writing.map((post) => (
-          <a class="post" href={post.href}>
-            <img src={post.cover} alt="" width="1080" height="540" loading="lazy" decoding="async" onerror="this.remove()" />
+        {posts.map((post) => (
+          <a class="post" href={`/writing/${post.id}/`}>
+            <img src={post.data.cover} alt="" width="1080" height="540" loading="lazy" decoding="async" onerror="this.remove()" />
             <span class="text">
-              <span class="title">{post.title}</span>
-              <span class="what">{post.line}</span>
+              <span class="title">{post.data.title}</span>
+              <span class="what">{post.data.summary}</span>
             </span>
-            <span class="mono date">{post.date}</span>
+            <span class="mono date">{postMonth(post)}</span>
           </a>
         ))}
       </div>
