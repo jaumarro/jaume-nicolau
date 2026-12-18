@@ -119,13 +119,13 @@ export const writing = [
     line: 'Moving the engineering effort from writing code to writing down decisions.',
     href: 'https://graphy.dev/blog/write-the-decision-before-the-code-how-graphy-uses-adrs-to-guide-ai-coding-assistants',
     date: 'Oct 2026',
-    cover: 'https://framerusercontent.com/images/nQQDq5HOR8pUu3y3b18jdte6M.png?scale-down-to=512',
+    cover: '/writing/adr-decisions.webp',
   },
   {
     title: 'Can Graphy run DOOM?',
     line: '36,000 rows and a custom SVG renderer turn DOOM into a playable heatmap.',
     href: 'https://graphy.dev/blog/can-graphy-run-doom',    date: 'Sep 2026',
-    cover: 'https://framerusercontent.com/images/oo5R2IZG4BmUHSTl1TXnB9XKl8g.png?scale-down-to=512',
+    cover: '/writing/can-graphy-run-doom.webp',
   },
 ];
 
