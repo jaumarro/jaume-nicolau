@@ -32,4 +32,16 @@ const caseStudies = defineCollection({
   }),
 });
 
-export const collections = { caseStudies };
+const writing = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    published: z.coerce.date(),
+    cover: z.string(),
+    // Where the post first appeared; credited on the page.
+    original: z.url(),
+  }),
+});
+
+export const collections = { caseStudies, writing };
