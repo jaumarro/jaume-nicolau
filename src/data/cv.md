@@ -2,7 +2,7 @@
 
 **Senior AI Product Engineer**
 Palma de Mallorca, Spain · Remote (CET)
-jaume.uep@gmail.com · jaumenicolau.dev · github.com/jaumarro · linkedin.com/in/jaume-nicolau-prohens-9785465a
+jaume.uep@gmail.com · jaumenicolau.dev · github.com/jaumarro · linkedin.com/in/jaume-nicolau-prohens
 
 Builder at heart: 17 years taking rough ideas to products people love, the last four on LLM products in TypeScript. I design agent systems where the model decides and deterministic code does the work, and I don't ship them without evals. Co-created a public React charting SDK that passed 30K monthly npm downloads within three months of launch. Contractor with a UK company since 2025, set up for EU/UK/US clients.
 

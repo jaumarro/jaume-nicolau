@@ -13,7 +13,7 @@ export const profile = {
   status: 'Open to senior AI product engineering roles.',
   links: [
     { label: 'Email', href: 'mailto:jaume.uep@gmail.com' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jaume-nicolau-prohens-9785465a' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jaume-nicolau-prohens' },
     { label: 'GitHub', href: 'https://github.com/jaumarro' },
     { label: 'CV', href: '/cv/' },
   ],
