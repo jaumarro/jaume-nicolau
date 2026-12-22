@@ -4,7 +4,7 @@ company: FounderNest
 role: Senior Product Engineer
 period: 2022 to 2025
 summary: How a one-URL prototype at FounderNest became a company research tool. A domain becomes a cited briefing in under a minute, and long jobs show progress, can be stopped and recover.
-stack: [Node.js, TypeScript, RabbitMQ, BullMQ, AWS Lambda, S3, WebSockets, LLMs]
+stack: [Node.js, TypeScript, RabbitMQ, BullMQ, AWS Lambda, S3, SSE, LLMs]
 diagram:
   nodes: [domain, crawler, queue, workers, news fan-out (Lambda), LLM, cache (S3), briefing]
   edges:
@@ -41,7 +41,7 @@ The first version took one URL and returned one summary. Monolith, synchronous, 
 
 The homepage alone was too thin. I extended the crawler to follow internal links, prioritising pages like /about, /products and /team. Answers got better and jobs got longer.
 
-So the work moved off the request. Jobs went onto a queue (RabbitMQ, BullMQ), async workers processed them, state was persisted, and progress streamed to the UI over WebSockets. Users could start a job, leave, and come back to the result.
+So the work moved off the request. Jobs went onto a queue (RabbitMQ, BullMQ), async workers processed them, state was persisted, and progress streamed to the UI over Server-Sent Events. Users could start a job, leave, and come back to the result.
 
 ## Failing visibly
 
